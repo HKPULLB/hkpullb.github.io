@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-en="Publications | LLB Lab — PolyU" data-zh="学术发表 | LLB Lab — 香港理工大学">Publications | LLB Lab — PolyU</title>
+  <meta name="description" content="Peer-reviewed journal articles, book chapters, and consensus recommendations from the Language Learning and Bilingualism Lab.">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <meta name="theme-color" content="#7A1C32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="data/publications.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
+
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <span data-en="Department of Language Science and Technology · The Hong Kong Polytechnic University" data-zh="香港理工大学 · 语言科学与技术学系">Department of Language Science and Technology · The Hong Kong Polytechnic University</span>
+      <a href="mailto:dr-li.sheng@polyu.edu.hk">dr-li.sheng@polyu.edu.hk</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap nav__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/images/logo.png" alt="LLB Lab Logo">
+        <span class="brand__text">
+          <span class="brand__name">LLB Lab</span>
+          <span class="brand__sub" data-en="Language Learning &amp; Bilingualism" data-zh="语言学习与双语实验室">Language Learning &amp; Bilingualism</span>
+        </span>
+      </a>
+      <div class="nav__controls">
+        <nav class="navlinks" data-nav-links aria-label="Primary">
+          <a href="index.html" data-en="Home" data-zh="首页">Home</a>
+          <a href="research.html" data-en="Research" data-zh="研究项目">Research</a>
+          <a href="people.html" data-en="People" data-zh="团队成员">People</a>
+          <a href="publications.html" aria-current="page" data-en="Publications" data-zh="学术发表">Publications</a>
+          <a href="resources.html" data-en="Resources" data-zh="学术资源">Resources</a>
+          <a href="participate.html" data-en="Participate" data-zh="参与研究 / 加入我们">Participate</a>
+        </nav>
+        <button class="lang-btn" type="button" data-lang-toggle aria-label="切换到中文" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          <span data-lang-label>中文</span>
+        </button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow" data-en="Scholarship" data-zh="学术成果">Scholarship</p>
+        <h1 class="page-hero__title" data-en="Publications" data-zh="学术论文与专著">Publications</h1>
+        <p class="page-hero__desc" data-en="Our publication record spans three interconnected themes: Mandarin language acquisition and disorders, bilingualism and multilingual assessment, and typical/atypical lexical-semantic development." data-zh="实验室的学术成果围绕三大主题展开：汉语儿童语言习得与语言障碍、双语发展与多语评估，以及典型与非典型词汇语义发展。">Our publication record spans three interconnected themes: Mandarin language acquisition and disorders, bilingualism and multilingual assessment, and typical/atypical lexical-semantic development.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="pub-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filter by theme">
+            <button class="filter-tab is-active" type="button" data-pub-theme="all" data-en="All Themes" data-zh="全部主题">All Themes</button>
+            <button class="filter-tab" type="button" data-pub-theme="mandarin" data-en="Mandarin &amp; DLD" data-zh="汉语习得与 DLD">Mandarin &amp; DLD</button>
+            <button class="filter-tab" type="button" data-pub-theme="bilingualism" data-en="Bilingualism" data-zh="双语发展">Bilingualism</button>
+            <button class="filter-tab" type="button" data-pub-theme="lexical" data-en="Lexical-Semantic" data-zh="词汇语义">Lexical-Semantic</button>
+          </div>
+          <input id="pub-search" class="pub-search" type="search" placeholder="Search author, year, journal..." data-en-placeholder="Search author, year, journal..." data-zh-placeholder="搜索作者、年份、期刊或关键词...">
+        </div>
+
+        <p id="pub-count" class="pub-count"></p>
+        <div id="pub-results"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__bottom" style="padding-top:0;">
+        <span data-en="© 2026 Language Learning and Bilingualism Lab, The Hong Kong Polytechnic University." data-zh="© 2026 香港理工大学语言学习与双语实验室（LLB Lab）">© 2026 Language Learning and Bilingualism Lab, The Hong Kong Polytechnic University.</span>
+        <a href="mailto:dr-li.sheng@polyu.edu.hk">dr-li.sheng@polyu.edu.hk</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
