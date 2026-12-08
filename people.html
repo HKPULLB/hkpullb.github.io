@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-en="People | LLB Lab — PolyU" data-zh="团队成员 | LLB Lab — 香港理工大学">People | LLB Lab — PolyU</title>
+  <title data-en="People | LLB Lab" data-zh="团队成员 | LLB Lab">People | LLB Lab</title>
   <meta name="description" content="Meet the director, doctoral students, research assistants, and alumni of the Language Learning and Bilingualism Lab at PolyU.">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <meta name="theme-color" content="#7A1C32">
@@ -37,11 +37,12 @@
       <div class="nav__controls">
         <nav class="navlinks" data-nav-links aria-label="Primary">
           <a href="index.html" data-en="Home" data-zh="首页">Home</a>
-          <a href="research.html" data-en="Research" data-zh="研究项目">Research</a>
-          <a href="people.html" aria-current="page" data-en="People" data-zh="团队成员">People</a>
-          <a href="publications.html" data-en="Publications" data-zh="学术发表">Publications</a>
-          <a href="resources.html" data-en="Resources" data-zh="学术资源">Resources</a>
-          <a href="participate.html" data-en="Participate" data-zh="参与研究 / 加入我们">Participate</a>
+          <a href="people.html" aria-current="page" data-en="People" data-zh="成员">People</a>
+          <a href="research.html" data-en="Research" data-zh="研究">Research</a>
+          <a href="publications.html" data-en="Publications" data-zh="发表">Publications</a>
+          <a href="resources.html" data-en="Resources" data-zh="资源">Resources</a>
+          <a href="news.html" data-en="News" data-zh="新闻动态">News</a>
+          <a href="participate.html" data-en="Participate" data-zh="参与和加入">Participate</a>
         </nav>
         <button class="lang-btn" type="button" data-lang-toggle aria-label="切换到中文" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
@@ -57,9 +58,8 @@
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
-        <p class="eyebrow" data-en="Our Team" data-zh="研究团队">Our Team</p>
-        <h1 class="page-hero__title" data-en="People of the LLB Lab" data-zh="实验室成员与校友">People of the LLB Lab</h1>
-        <p class="page-hero__desc" data-en="Our interdisciplinary team brings together clinical linguists, speech-language therapists, developmental researchers, and neuroscientists. Hover (or tap) member photos to see our lab tradition—childhood portraits!" data-zh="我们是一支汇聚临床语言学家、言语语言治疗师、发展心理学与神经科学研究者的跨学科团队。将鼠标悬停（或点击）成员照片，即可看到实验室传统彩蛋——童年照！">Our interdisciplinary team brings together clinical linguists, speech-language therapists, developmental researchers, and neuroscientists. Hover (or tap) member photos to see our lab tradition—childhood portraits!</p>
+        <h1 class="page-hero__title" data-en="People" data-zh="团队成员">People</h1>
+        <p class="page-hero__desc" data-en="Clinical linguists, speech-language therapists, and developmental neuroscientists. Hover or tap portraits to view childhood photos." data-zh="临床语言学家、言语治疗师与发展神经科学研究团队。悬停或点击照片可查看童年照彩蛋。">Clinical linguists, speech-language therapists, and developmental neuroscientists. Hover or tap portraits to view childhood photos.</p>
       </div>
     </section>
 
@@ -73,18 +73,38 @@
       </div>
     </section>
 
-    <!-- CURRENT MEMBERS -->
-    <section class="band band--white">
+    <!-- RESEARCH ASSISTANT PROFESSOR -->
+    <section class="band" id="rap-section" style="padding-top:0;">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-en="Current Lab Members" data-zh="在读研究生与研究助理">Current Lab Members</h2>
+          <h2 data-en="Research Assistant Professor" data-zh="研究助理教授">Research Assistant Professor</h2>
         </div>
-        <div class="member-grid" id="members-grid"></div>
+        <div id="rap-spotlight"></div>
+      </div>
+    </section>
+
+    <!-- DOCTORAL STUDENTS -->
+    <section class="band" id="students" style="padding-top:0;">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-en="Doctoral Students" data-zh="在读博士生">Doctoral Students</h2>
+        </div>
+        <div class="member-grid--compact" id="students-grid"></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH ASSISTANTS -->
+    <section class="band" id="research-assistants" style="padding-top:0;">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-en="Research Assistants" data-zh="研究助理">Research Assistants</h2>
+        </div>
+        <div class="member-grid--compact" id="ra-grid"></div>
       </div>
     </section>
 
     <!-- ALUMNI -->
-    <section class="band" id="alumni">
+    <section class="band" id="alumni" style="padding-top:0;">
       <div class="wrap">
         <div class="section-head">
           <h2 data-en="Lab Alumni" data-zh="实验室校友">Lab Alumni</h2>
@@ -95,6 +115,11 @@
       </div>
     </section>
   </main>
+
+  <!-- MEMBER BIO MODAL (2A) -->
+  <div class="modal-backdrop" id="member-modal" role="dialog" aria-modal="true" aria-labelledby="modal-member-name">
+    <div class="modal-card" id="modal-card-content"></div>
+  </div>
 
   <footer class="site-footer">
     <div class="wrap">

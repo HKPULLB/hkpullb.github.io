@@ -8,6 +8,7 @@ window.LLB_STUDIES = {
   active: [
     {
       id: "multidimensional-assessment",
+      image: "assets/images/research/study-multidimensional.jpg",
       statusEn: "Launching Jan 2026",
       statusZh: "2026年1月启动",
       shortTagEn: "Ages 4–9 · Cantonese",
@@ -37,6 +38,7 @@ window.LLB_STUDIES = {
     },
     {
       id: "verbal-reasoning",
+      image: "assets/images/research/study-verbal-reasoning.jpg",
       statusEn: "Active Study",
       statusZh: "招募中",
       shortTagEn: "Ages 9–24 · Mandarin",
@@ -72,6 +74,7 @@ window.LLB_STUDIES = {
     },
     {
       id: "academic-language",
+      pattern: "academic",
       statusEn: "Active Study",
       statusZh: "招募中",
       shortTagEn: "Ages 9;8–14;7 · Cantonese",
@@ -103,6 +106,7 @@ window.LLB_STUDIES = {
 
   archived: [
     {
+      image: "assets/images/research/study-danic.jpg",
       tagEn: "Cantonese Assessment",
       tagZh: "粤语动态评估",
       titleEn: "Dynamic Assessment of Narrative in Cantonese (DANIC)",
@@ -112,6 +116,7 @@ window.LLB_STUDIES = {
       contactEmail: "2021danic@gmail.com"
     },
     {
+      pattern: "adolescents",
       tagEn: "Adolescent Discourse",
       tagZh: "青少年语篇能力",
       titleEn: "Language Skills in Cantonese-Speaking Adolescents",
@@ -121,6 +126,7 @@ window.LLB_STUDIES = {
       contactEmail: ""
     },
     {
+      image: "assets/images/research/study-meco.jpg",
       tagEn: "Bilingual Online Bank",
       tagZh: "中英双语在线评估",
       titleEn: "Mandarin-English Child Online Language Assessment Bank (MECO-LAB)",

@@ -30,26 +30,220 @@
     });
   }
 
-  // ---- News renderer (Home preview or Resources archive) ----
+  // ---- News Modal & Renderers (News page + optional carousel) ----
+  let carouselIdx = 0;
+  let carouselTimer = null;
+  let carouselWired = false;
+  let activeNewsModalIdx = null;
+  let activeNewsModalList = null;
+  let newsModalWired = false;
+
+  function wireNewsModal() {
+    if (newsModalWired) return;
+    const modal = document.getElementById("news-modal");
+    if (!modal) return;
+    newsModalWired = true;
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeNewsModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeNewsModal();
+    });
+  }
+
+  function getCarouselItems() {
+    if (!window.LLB_NEWS) return [];
+    const featured = window.LLB_NEWS.filter((n) => n.featured !== false);
+    return featured.slice(0, 5);
+  }
+
+  function openNewsModal(idx, itemsList) {
+    const items = itemsList || window.LLB_NEWS || [];
+    const item = items[idx];
+    const modal = document.getElementById("news-modal");
+    const box = document.getElementById("news-modal-content");
+    if (!item || !modal || !box) return;
+
+    wireNewsModal();
+    activeNewsModalIdx = idx;
+    activeNewsModalList = items;
+    const lang = currentLang();
+    const title = lang === "zh" ? item.titleZh : item.titleEn;
+    const summary = lang === "zh" ? item.summaryZh : item.summaryEn;
+    const img = item.image || "assets/images/polyu-campus.jpg";
+    const tag = lang === "zh" ? "实验室动态" : "Lab News";
+    const isExt = item.link && item.link.startsWith("http");
+    const linkLabel = lang === "zh"
+      ? (isExt ? "访问相关链接 ↗" : "前往相关页面 →")
+      : (isExt ? "Open External Link ↗" : "View Related Page →");
+    const actionHtml = item.link
+      ? `<div style="margin-top:1.1rem;"><a class="btn btn--primary btn--sm" href="${esc(item.link)}"${isExt ? ' target="_blank" rel="noopener"' : ""}>${linkLabel}</a></div>`
+      : "";
+
+    box.innerHTML = `
+      <button class="modal-close" type="button" id="close-news-modal" aria-label="Close" style="background:rgba(255,255,255,0.92);z-index:10;">&times;</button>
+      <div class="modal-news__media">
+        <img src="${esc(img)}" alt="${esc(title)}">
+      </div>
+      <div class="modal-news__body">
+        <div class="slide-meta" style="margin-bottom:0.45rem;">
+          <span class="card__tag">${tag}</span>
+          <span class="slide-date">${esc(item.date)}</span>
+        </div>
+        <h3 class="pi-card__name" id="modal-news-title" style="font-size:1.32rem;margin-bottom:0.65rem;">${esc(title)}</h3>
+        <div class="pi-card__bio"><p>${esc(summary)}</p></div>
+        ${actionHtml}
+      </div>
+    `;
+
+    modal.classList.add("is-open");
+    if (carouselTimer) {
+      clearInterval(carouselTimer);
+      carouselTimer = null;
+    }
+    const closeBtn = document.getElementById("close-news-modal");
+    if (closeBtn) closeBtn.addEventListener("click", closeNewsModal);
+  }
+
+  function closeNewsModal() {
+    const modal = document.getElementById("news-modal");
+    if (modal) modal.classList.remove("is-open");
+    activeNewsModalIdx = null;
+    activeNewsModalList = null;
+  }
+
+  function renderHeroCarousel() {
+    const slidesEl = document.getElementById("carousel-slides");
+    const dotsEl = document.getElementById("car-dots");
+    const statusEl = document.getElementById("car-status");
+    const boxEl = document.getElementById("hero-news-carousel");
+    if (!slidesEl || !boxEl || !window.LLB_NEWS) return;
+
+    const items = getCarouselItems();
+    if (!items.length) return;
+    if (carouselIdx >= items.length) carouselIdx = 0;
+    const lang = currentLang();
+
+    slidesEl.innerHTML = items
+      .map((item, idx) => {
+        const title = lang === "zh" ? item.titleZh : item.titleEn;
+        const img = item.image || "assets/images/polyu-campus.jpg";
+        const tag = lang === "zh" ? "实验室动态" : "Lab News";
+        const btnLabel = lang === "zh" ? "查看详情" : "Read Details";
+        return `
+          <article class="slide-item${idx === carouselIdx ? " is-active" : ""}">
+            <div class="slide-media" data-open-news="${idx}" role="button" tabindex="0" aria-label="${esc(title)}">
+              <img src="${esc(img)}" alt="${esc(title)}">
+            </div>
+            <div class="slide-caption">
+              <div class="slide-caption__main">
+                <div class="slide-meta">
+                  <span class="card__tag">${tag}</span>
+                  <span class="slide-date">${esc(item.date)}</span>
+                </div>
+                <h1 class="slide-title" data-open-news="${idx}">${esc(title)}</h1>
+              </div>
+              <div class="slide-caption__actions">
+                <button class="btn btn--outline btn--sm" type="button" data-open-news="${idx}">${btnLabel} →</button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    slidesEl.querySelectorAll("[data-open-news]").forEach((el) => {
+      const idx = parseInt(el.dataset.openNews, 10);
+      el.addEventListener("click", () => openNewsModal(idx, items));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openNewsModal(idx, items);
+        }
+      });
+    });
+
+    if (dotsEl) {
+      dotsEl.innerHTML = items
+        .map(
+          (_, idx) =>
+            `<button class="car-dot${idx === carouselIdx ? " is-active" : ""}" type="button" data-car-dot="${idx}" aria-label="Slide ${idx + 1}"></button>`
+        )
+        .join("");
+      dotsEl.querySelectorAll("[data-car-dot]").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          carouselIdx = parseInt(dot.dataset.carDot, 10);
+          renderHeroCarousel();
+        });
+      });
+    }
+
+    if (statusEl) {
+      statusEl.textContent = `${carouselIdx + 1} / ${items.length}`;
+    }
+
+    wireNewsModal();
+    if (activeNewsModalIdx !== null) {
+      openNewsModal(activeNewsModalIdx, activeNewsModalList || items);
+    }
+
+    if (!carouselWired) {
+      carouselWired = true;
+      const prevBtn = document.getElementById("car-prev");
+      const nextBtn = document.getElementById("car-next");
+      const step = (delta) => {
+        if (activeNewsModalIdx !== null) return;
+        const len = getCarouselItems().length;
+        if (!len) return;
+        carouselIdx = (carouselIdx + delta + len) % len;
+        renderHeroCarousel();
+      };
+      if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
+      if (nextBtn) nextBtn.addEventListener("click", () => step(1));
+
+      const startTimer = () => {
+        if (carouselTimer) clearInterval(carouselTimer);
+        carouselTimer = setInterval(() => step(1), 5000);
+      };
+      const stopTimer = () => {
+        if (carouselTimer) {
+          clearInterval(carouselTimer);
+          carouselTimer = null;
+        }
+      };
+      boxEl.addEventListener("mouseenter", stopTimer);
+      boxEl.addEventListener("mouseleave", startTimer);
+      boxEl.addEventListener("focusin", stopTimer);
+      boxEl.addEventListener("focusout", startTimer);
+      startTimer();
+    }
+  }
+
+  // ---- News renderer (Dedicated News Page) ----
   function renderNews() {
     const containers = document.querySelectorAll("[data-news-list]");
     if (!containers.length || !window.LLB_NEWS) return;
     const lang = currentLang();
+    wireNewsModal();
+
+    if (activeNewsModalIdx !== null) {
+      openNewsModal(activeNewsModalIdx, window.LLB_NEWS);
+    }
 
     containers.forEach((el) => {
       const limit = parseInt(el.dataset.newsLimit || "0", 10);
       const items = limit > 0 ? window.LLB_NEWS.slice(0, limit) : window.LLB_NEWS;
       el.innerHTML = items
-        .map((item) => {
+        .map((item, idx) => {
           const title = lang === "zh" ? item.titleZh : item.titleEn;
           const summary = lang === "zh" ? item.summaryZh : item.summaryEn;
           const moreLabel = lang === "zh" ? "查看详情 →" : "Read more →";
           const isExt = item.link && item.link.startsWith("http");
           const linkHtml = item.link
-            ? `<p style="margin:.4rem 0 0"><a class="pub-doi" href="${esc(item.link)}"${isExt ? ' target="_blank" rel="noopener"' : ""}>${moreLabel}</a></p>`
+            ? `<p style="margin:.45rem 0 0"><a class="pub-doi" href="${esc(item.link)}"${isExt ? ' target="_blank" rel="noopener"' : ""} data-stop-news-modal>${moreLabel}</a></p>`
             : "";
           return `
-            <article class="news-item">
+            <article class="news-item news-item--interactive" data-news-idx="${idx}" tabindex="0" role="button" aria-label="${esc(title)}">
               <div class="news-item__date">${esc(item.date)}</div>
               <div>
                 <h3 class="news-item__title">${esc(title)}</h3>
@@ -60,70 +254,234 @@
           `;
         })
         .join("");
+
+      el.querySelectorAll("[data-news-idx]").forEach((card) => {
+        const idx = parseInt(card.dataset.newsIdx, 10);
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("[data-stop-news-modal]")) return;
+          openNewsModal(idx, items);
+        });
+        card.addEventListener("keydown", (e) => {
+          if (e.target.closest("[data-stop-news-modal]")) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openNewsModal(idx, items);
+          }
+        });
+      });
     });
   }
 
-  // ---- People page renderer ----
+  // ---- People page renderer (Director -> RAP -> Students -> RAs -> Modal -> Alumni) ----
+  let activeModalMemberIdx = null;
+  let modalWired = false;
+
+  function slugifyName(name) {
+    return String(name || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+  }
+
+  function renderProfileSpotlight(containerEl, person, lang, extraClass) {
+    if (!containerEl || !person) return;
+    const bios = Array.isArray(lang === "zh" ? person.bioZh : person.bioEn)
+      ? (lang === "zh" ? person.bioZh : person.bioEn)
+      : [lang === "zh" ? person.bioZh : person.bioEn].filter(Boolean);
+    const role = lang === "zh" ? person.roleZh : person.roleEn;
+    const displayName =
+      person.displayName || (lang === "zh" && person.nameZh ? person.nameZh : person.name || person.nameEn);
+    const hint = lang === "zh" ? "悬停/点击看童年照" : "Hover for childhood photo";
+
+    const mediaHtml = person.photo
+      ? `<div class="pi-card__photo member-card__media" style="border-bottom:0;${person.photoAlt ? "cursor:pointer;" : ""}"${person.photoAlt ? " data-flip-photo" : ""}>
+          <img src="${esc(person.photo)}" alt="${esc(displayName)}" loading="eager">
+          ${person.photoAlt ? `<img class="img-alt" src="${esc(person.photoAlt)}" alt="${esc(displayName)} (childhood photo)" loading="lazy"><span class="member-card__badge">${hint}</span>` : ""}
+        </div>`
+      : `<div class="pi-card__photo"><span class="pi-card__initials">${esc(person.initials || "FAC")}</span></div>`;
+
+    const links = [];
+    if (person.email) {
+      links.push(`<a class="btn btn--primary btn--sm" href="mailto:${esc(person.email)}">${lang === "zh" ? "联系邮箱" : "Email"}: ${esc(person.email)}</a>`);
+    }
+    if (person.website) {
+      links.push(`<a class="btn btn--outline btn--sm" href="${esc(person.website)}" target="_blank" rel="noopener">${lang === "zh" ? "个人主页 ↗" : "Website ↗"}</a>`);
+    }
+    if (person.googleScholar) {
+      links.push(`<a class="btn btn--outline btn--sm" href="${esc(person.googleScholar)}" target="_blank" rel="noopener">Google Scholar ↗</a>`);
+    }
+    if (person.isDirector) {
+      links.push(`<a class="btn btn--outline btn--sm" href="publications.html">${lang === "zh" ? "查看实验室发表论文" : "View Publications"}</a>`);
+    }
+
+    containerEl.innerHTML = `
+      <div class="pi-card${extraClass ? " " + extraClass : ""}">
+        ${mediaHtml}
+        <div>
+          <h3 class="pi-card__name">${esc(displayName)}</h3>
+          <p class="pi-card__role">${esc(role)}</p>
+          <div class="pi-card__bio">${bios.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+          ${links.length ? `<div class="pi-card__links">${links.join("")}</div>` : ""}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMemberLinksHtml(m, lang) {
+    const linkItems = [];
+    if (m.email) linkItems.push(`<a href="mailto:${esc(m.email)}">Email</a>`);
+    if (m.website) linkItems.push(`<a href="${esc(m.website)}" target="_blank" rel="noopener">${lang === "zh" ? "个人主页" : "Website"}</a>`);
+    if (m.googleScholar) linkItems.push(`<a href="${esc(m.googleScholar)}" target="_blank" rel="noopener">Scholar</a>`);
+    if (m.orcid) linkItems.push(`<a href="${esc(m.orcid)}" target="_blank" rel="noopener">ORCID</a>`);
+    if (m.researchgate) linkItems.push(`<a href="${esc(m.researchgate)}" target="_blank" rel="noopener">ResearchGate</a>`);
+    if (m.linkedin) linkItems.push(`<a href="${esc(m.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
+    if (m.githubOsf) linkItems.push(`<a href="${esc(m.githubOsf)}" target="_blank" rel="noopener">GitHub/OSF</a>`);
+    if (m.cvUrl) linkItems.push(`<a href="${esc(m.cvUrl)}" target="_blank" rel="noopener">CV</a>`);
+    return linkItems.length ? `<div class="member-card__links">${linkItems.join("")}</div>` : "";
+  }
+
+  function openMemberModal(idx) {
+    if (!window.LLB_PEOPLE || !window.LLB_PEOPLE.current) return;
+    const m = window.LLB_PEOPLE.current[idx];
+    const modal = document.getElementById("member-modal");
+    const box = document.getElementById("modal-card-content");
+    if (!m || !modal || !box) return;
+
+    activeModalMemberIdx = idx;
+    const lang = currentLang();
+    const displayName = lang === "zh" && m.nameZh ? m.nameZh : m.name;
+    const role = lang === "zh" ? m.roleZh : m.roleEn;
+    const bio = lang === "zh" ? m.bioZh : m.bioEn;
+    const hint = lang === "zh" ? "悬停/点击看童年照" : "Hover for childhood photo";
+
+    const rawInterests = lang === "zh" ? m.interestsZh || m.interestsEn : m.interestsEn;
+    const tagsHtml = rawInterests
+      ? `<div class="member-card__tags">${rawInterests
+          .split(/[,，;；]/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .map((t) => `<span class="member-card__tag">${esc(t)}</span>`)
+          .join("")}</div>`
+      : "";
+
+    box.innerHTML = `
+      <button class="modal-close" type="button" id="close-member-modal" aria-label="Close">&times;</button>
+      <div class="pi-card__photo member-card__media" style="border-bottom:0;${m.photoAlt ? "cursor:pointer;" : ""}"${m.photoAlt ? " data-flip-photo" : ""}>
+        <img src="${esc(m.photo)}" alt="${esc(m.name)}">
+        ${m.photoAlt ? `<img class="img-alt" src="${esc(m.photoAlt)}" alt="${esc(m.name)} (childhood photo)"><span class="member-card__badge">${hint}</span>` : ""}
+      </div>
+      <div>
+        <h3 class="pi-card__name" id="modal-member-name">${esc(displayName)}</h3>
+        <p class="pi-card__role">${esc(role)}</p>
+        <div class="pi-card__bio"><p>${esc(bio)}</p></div>
+        ${tagsHtml}
+        ${renderMemberLinksHtml(m, lang)}
+      </div>
+    `;
+
+    modal.classList.add("is-open");
+    const closeBtn = document.getElementById("close-member-modal");
+    if (closeBtn) closeBtn.addEventListener("click", closeMemberModal);
+    box.querySelectorAll("[data-flip-photo]").forEach((el) => {
+      el.addEventListener("click", () => el.classList.toggle("is-flipped"));
+    });
+  }
+
+  function closeMemberModal() {
+    const modal = document.getElementById("member-modal");
+    if (modal) modal.classList.remove("is-open");
+    activeModalMemberIdx = null;
+  }
+
+  function renderCompactGrid(gridEl, entries, lang) {
+    if (!gridEl) return;
+    gridEl.innerHTML = entries
+      .map(({ member: m, idx }) => {
+        const displayName = lang === "zh" && m.nameZh ? m.nameZh : m.name;
+        const role = lang === "zh" ? m.roleZh : m.roleEn;
+        const cta = lang === "zh" ? "点击查看简介 →" : "View bio →";
+        const altHtml = m.photoAlt
+          ? `<img class="img-alt" src="${esc(m.photoAlt)}" alt="${esc(m.name)} (childhood photo)" loading="lazy">`
+          : "";
+        return `
+          <article class="member-mini" data-member-idx="${idx}" tabindex="0" role="button" aria-label="${esc(displayName)}">
+            <div class="member-mini__avatar">
+              <img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">
+              ${altHtml}
+            </div>
+            <h3 class="member-mini__name">${esc(displayName)}</h3>
+            <p class="member-mini__role">${esc(role)}</p>
+            <span class="member-mini__cta">${cta}</span>
+          </article>
+        `;
+      })
+      .join("");
+
+    gridEl.querySelectorAll("[data-member-idx]").forEach((card) => {
+      const idx = parseInt(card.dataset.memberIdx, 10);
+      const trigger = () => openMemberModal(idx);
+      card.addEventListener("click", trigger);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          trigger();
+        }
+      });
+    });
+  }
+
   function renderPeople() {
     const piEl = document.getElementById("pi-spotlight");
-    const gridEl = document.getElementById("members-grid");
+    const rapSection = document.getElementById("rap-section");
+    const rapEl = document.getElementById("rap-spotlight");
+    const studentsGrid = document.getElementById("students-grid");
+    const raGrid = document.getElementById("ra-grid");
     const alumniFeatEl = document.getElementById("alumni-featured");
     const alumniOtherEl = document.getElementById("alumni-others");
     if (!window.LLB_PEOPLE) return;
 
     const lang = currentLang();
-    const { director, current, alumniFeatured, alumniOthers } = window.LLB_PEOPLE;
+    const { director, faculty = [], current = [], alumniFeatured, alumniOthers } = window.LLB_PEOPLE;
 
     if (piEl && director) {
-      const bios = lang === "zh" ? director.bioZh : director.bioEn;
-      const role = lang === "zh" ? director.roleZh : director.roleEn;
-      const hint = lang === "zh" ? "悬停/点击看童年照" : "Hover for childhood photo";
-      piEl.innerHTML = `
-        <div class="pi-card__photo member-card__media" style="border-bottom:0;cursor:pointer;" data-flip-photo>
-          <img src="${esc(director.photo)}" alt="${esc(director.displayName)}" loading="eager">
-          ${director.photoAlt ? `<img class="img-alt" src="${esc(director.photoAlt)}" alt="${esc(director.displayName)} (childhood photo)" loading="lazy"><span class="member-card__badge">${hint}</span>` : ""}
-        </div>
-        <div>
-          <h3 class="pi-card__name">${esc(director.displayName)}</h3>
-          <p class="pi-card__role">${esc(role)}</p>
-          <div class="pi-card__bio">${bios.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-          <div class="pi-card__links">
-            <a class="btn btn--primary btn--sm" href="mailto:${esc(director.email)}">${lang === "zh" ? "联系邮箱" : "Email"}: ${esc(director.email)}</a>
-            <a class="btn btn--outline btn--sm" href="publications.html">${lang === "zh" ? "查看实验室发表论文" : "View Publications"}</a>
-          </div>
-        </div>
-      `;
+      director.isDirector = true;
+      // piEl is already .pi-card on people.html; render inside or replace cleanly
+      piEl.outerHTML = `<div id="pi-spotlight"></div>`;
+      renderProfileSpotlight(document.getElementById("pi-spotlight"), director, lang, "");
     }
 
-    if (gridEl && current) {
-      const hint = lang === "zh" ? "悬停看童年照" : "Hover";
-      gridEl.innerHTML = current
-        .map((m) => {
-          const role = lang === "zh" ? m.roleZh : m.roleEn;
-          const bio = lang === "zh" ? m.bioZh : m.bioEn;
-          const altHtml = m.photoAlt
-            ? `<img class="img-alt" src="${esc(m.photoAlt)}" alt="${esc(m.name)} (alt photo)" loading="lazy"><span class="member-card__badge">${hint}</span>`
-            : "";
-          return `
-            <article class="member-card">
-              <div class="member-card__media"${m.photoAlt ? ' data-flip-photo style="cursor:pointer;"' : ""}>
-                <img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">
-                ${altHtml}
-              </div>
-              <div class="member-card__body">
-                <h3 class="member-card__name">${esc(m.name)}</h3>
-                <p class="member-card__role">${esc(role)}</p>
-                <p class="member-card__bio">${esc(bio)}</p>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
+    if (rapSection && rapEl) {
+      if (faculty.length) {
+        rapSection.style.display = "";
+        rapEl.innerHTML = faculty
+          .map((_, i) => `<div id="rap-item-${i}"></div>`)
+          .join("");
+        faculty.forEach((f, i) => {
+          renderProfileSpotlight(document.getElementById(`rap-item-${i}`), f, lang, "");
+        });
+      } else {
+        rapSection.style.display = "none";
+      }
+    }
+
+    if (studentsGrid || raGrid) {
+      const studentEntries = [];
+      const raEntries = [];
+      current.forEach((m, idx) => {
+        const isRa =
+          m.category === "ra" ||
+          (m.category !== "student" && /research assistant/i.test(m.roleEn || ""));
+        if (isRa) raEntries.push({ member: m, idx });
+        else studentEntries.push({ member: m, idx });
+      });
+      renderCompactGrid(studentsGrid, studentEntries, lang);
+      renderCompactGrid(raGrid, raEntries, lang);
     }
 
     if (alumniFeatEl && alumniFeatured) {
       alumniFeatEl.innerHTML = alumniFeatured
         .map((a) => {
+          const displayName = lang === "zh" && a.nameZh ? a.nameZh : a.name;
           const pos = lang === "zh" ? a.posZh : a.posEn;
           const linkBtn = a.url
             ? `<a class="btn btn--outline btn--sm" href="${esc(a.url)}" target="_blank" rel="noopener">${lang === "zh" ? "个人主页" : "Faculty Page"}</a>`
@@ -131,7 +489,7 @@
           return `
             <div class="alumni-item">
               <div>
-                <p class="alumni-item__name">${esc(a.name)}</p>
+                <p class="alumni-item__name">${esc(displayName)}</p>
                 <p class="alumni-item__pos">${esc(pos)}</p>
               </div>
               ${linkBtn}
@@ -147,10 +505,61 @@
         .join("");
     }
 
-    // Touch/click flip support for mobile devices
+    // Touch/click flip support on spotlight photos
     document.querySelectorAll("[data-flip-photo]").forEach((box) => {
       box.addEventListener("click", () => box.classList.toggle("is-flipped"));
     });
+
+    // Wire modal backdrop & Escape key once, and support #slug deep link
+    if (!modalWired) {
+      modalWired = true;
+      const modal = document.getElementById("member-modal");
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeMemberModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeMemberModal();
+        });
+      }
+      if (window.location.hash) {
+        const slug = window.location.hash.slice(1).toLowerCase();
+        const hit = current.findIndex((m) => slugifyName(m.name) === slug);
+        if (hit >= 0) openMemberModal(hit);
+      }
+    } else if (activeModalMemberIdx !== null) {
+      openMemberModal(activeModalMemberIdx);
+    }
+  }
+
+  // ---- Abstract SVG motifs for conceptual studies ----
+  const STUDY_PATTERNS = {
+    academic: `<svg viewBox="0 0 140 100" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="16" y1="84" x2="124" y2="84" stroke="#2E4D64"/>
+      <path d="M22 72L52 44L78 56L116 20" stroke="#7A1C32"/>
+      <polyline points="104,20 116,20 116,32" stroke="#7A1C32"/>
+      <circle cx="52" cy="44" r="3.5" stroke="#2E4D64" fill="#fff"/>
+      <circle cx="78" cy="56" r="3.5" stroke="#2E4D64" fill="#fff"/>
+      <line x1="20" y1="26" x2="54" y2="26" stroke="#2E4D64" opacity="0.5"/>
+      <line x1="20" y1="35" x2="42" y2="35" stroke="#2E4D64" opacity="0.5"/>
+    </svg>`,
+    adolescents: `<svg viewBox="0 0 180 110" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 40C28 18 42 18 52 40C62 62 76 62 86 40C96 18 110 18 120 40C130 62 146 62 162 40" stroke="#7A1C32"/>
+      <line x1="24" y1="74" x2="156" y2="74" stroke="#2E4D64"/>
+      <line x1="24" y1="85" x2="136" y2="85" stroke="#2E4D64"/>
+      <line x1="24" y1="96" x2="108" y2="96" stroke="#2E4D64" opacity="0.55"/>
+    </svg>`
+  };
+
+  function getStudyVisualHtml(s, title, isWide) {
+    const cls = isWide ? "study-card__spot" : "card__spot";
+    if (s.image) {
+      return `<div class="${cls}"><img src="${esc(s.image)}" alt="${esc(title)}" loading="lazy"></div>`;
+    }
+    if (s.pattern && STUDY_PATTERNS[s.pattern]) {
+      return `<div class="${cls}">${STUDY_PATTERNS[s.pattern]}</div>`;
+    }
+    return "";
   }
 
   // ---- Studies renderer (Research page & Participate page) ----
@@ -178,28 +587,32 @@
               return `<a class="${cls}" href="${esc(a.url)}"${ext}>${esc(lbl)}</a>`;
             })
             .join("");
+          const spotHtml = getStudyVisualHtml(s, title, true);
           return `
-            <article class="study-card" id="${esc(s.id)}">
-              <div class="study-card__head">
-                <h3 class="study-card__title">${esc(title)}</h3>
-                <span class="card__tag">${esc(status)}</span>
+            <article class="study-card${spotHtml ? " study-card--illustrated" : ""}" id="${esc(s.id)}">
+              ${spotHtml}
+              <div class="study-card__body">
+                <div class="study-card__head">
+                  <h3 class="study-card__title">${esc(title)}</h3>
+                  <span class="card__tag">${esc(status)}</span>
+                </div>
+                <p class="card__body">${esc(summary)}</p>
+                <div class="study-facts">
+                  <div>
+                    <div class="study-fact__label">${lang === "zh" ? "招募对象" : "Eligibility"}</div>
+                    <p class="study-fact__val">${esc(elig)}</p>
+                  </div>
+                  <div>
+                    <div class="study-fact__label">${lang === "zh" ? "形式与地点" : "Format & Location"}</div>
+                    <p class="study-fact__val">${esc(format)}</p>
+                  </div>
+                  <div>
+                    <div class="study-fact__label">${lang === "zh" ? "酬谢与反馈" : "Honorarium & Feedback"}</div>
+                    <p class="study-fact__val">${esc(reward)}</p>
+                  </div>
+                </div>
+                ${btns ? `<div style="display:flex;gap:.6rem;flex-wrap:wrap;">${btns}</div>` : ""}
               </div>
-              <p class="card__body">${esc(summary)}</p>
-              <div class="study-facts">
-                <div>
-                  <div class="study-fact__label">${lang === "zh" ? "招募对象" : "Eligibility"}</div>
-                  <p class="study-fact__val">${esc(elig)}</p>
-                </div>
-                <div>
-                  <div class="study-fact__label">${lang === "zh" ? "形式与地点" : "Format & Location"}</div>
-                  <p class="study-fact__val">${esc(format)}</p>
-                </div>
-                <div>
-                  <div class="study-fact__label">${lang === "zh" ? "酬谢与反馈" : "Honorarium & Feedback"}</div>
-                  <p class="study-fact__val">${esc(reward)}</p>
-                </div>
-              </div>
-              ${btns ? `<div style="display:flex;gap:.6rem;flex-wrap:wrap;">${btns}</div>` : ""}
             </article>
           `;
         })
@@ -217,8 +630,10 @@
           const emailHtml = s.contactEmail
             ? `<div class="card__footer"><a class="pub-doi" href="mailto:${esc(s.contactEmail)}">${esc(s.contactEmail)}</a></div>`
             : "";
+          const spotHtml = getStudyVisualHtml(s, title, false);
           return `
             <article class="card">
+              ${spotHtml}
               <span class="card__tag card__tag--slate">${esc(tag)}</span>
               <h3 class="card__title">${esc(title)}</h3>
               <p class="card__body">${esc(summary)}</p>
@@ -248,8 +663,10 @@
               return `<a class="${cls}" href="${esc(a.url)}"${ext}>${esc(lbl)}</a>`;
             })
             .join("");
+          const spotHtml = getStudyVisualHtml(s, title, false);
           return `
             <article class="card">
+              ${spotHtml}
               <span class="card__tag">${esc(tag)}</span>
               <h3 class="card__title">${esc(title)}</h3>
               <p class="card__body">${esc(summary)}</p>
@@ -456,6 +873,7 @@
   }
 
   function renderAllDynamic() {
+    renderHeroCarousel();
     renderNews();
     renderPeople();
     renderStudies();

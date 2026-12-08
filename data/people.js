@@ -1,8 +1,8 @@
 window.LLB_PEOPLE = {
   director: {
+    name: "Prof. Li SHENG",
     nameEn: "Prof. Li SHENG",
     nameZh: "盛欐 教授",
-    displayName: "Li SHENG 盛欐",
     roleEn: "Lab Director · Professor, Department of Language Science and Technology",
     roleZh: "实验室主任 · 香港理工大学语言科学与技术学系教授",
     email: "dr-li.sheng@polyu.edu.hk",
@@ -20,9 +20,35 @@ window.LLB_PEOPLE = {
     ]
   },
 
+  faculty: [
+    {
+      id: "ye-li",
+      name: "Dr. Ye LI",
+      nameZh: "李叶 博士",
+      displayName: "",
+      roleEn: "Research Assistant Professor",
+      roleZh: "研究助理教授",
+      email: "ye007.li@polyu.edu.hk",
+      photo: "assets/images/people/ye-li.jpg",
+      photoAlt: "assets/images/people/ye-li-alt.jpg",
+      initials: "YL",
+      bioEn: [
+        "Dr. Ye Li is a Research Assistant Professor at the LLB Lab. She completed her Ph.D. in Psychology (Cognitive Science) at Arizona State University. She is interested in exploring how infants and children learn languages along with their interaction with the world (e.g., sensorimotor, social, and cognitive interplay).",
+        "She has published theories on infant learning and empirical work on language learning in journals including Child Development Perspectives, Bilingualism: Language and Cognition, and Cognition. She loves playing tennis — if you do not find her over Slack, find her on the tennis court."
+      ],
+      bioZh: [
+        "李叶博士在语言学习与双语实验室担任研究助理教授。她于美国亚利桑那州立大学获得心理学（认知科学方向）博士学位。她致力于探索婴幼儿、儿童如何在与外部世界的互动中学习语言，尤其注重语言发展与感觉运动能力、社会支持和认知发展之间的关系。",
+        "她在婴幼儿学习领域发表了理论研究，并在语言学习领域开展实证研究，成果发表于 Child Development Perspectives、Bilingualism: Language and Cognition 和 Cognition 等学术期刊。她热爱运动和网球：一天到晚不在 Slack 上，就在球场上。"
+      ],
+      website: "",
+      googleScholar: ""
+    }
+  ],
+
   current: [
     {
       name: "Ellen LI",
+      nameZh: "李英男",
       roleEn: "DALS Student · Project Associate",
       roleZh: "应用语言科学博士生（DALS）· 项目助理",
       photo: "assets/images/people/ellen-li.jpg",
@@ -32,6 +58,7 @@ window.LLB_PEOPLE = {
     },
     {
       name: "Luyuan GENG",
+      nameZh: "耿路远",
       roleEn: "Ph.D. Candidate",
       roleZh: "博士候选人",
       photo: "assets/images/people/luyuan-geng.jpg",
@@ -41,6 +68,7 @@ window.LLB_PEOPLE = {
     },
     {
       name: "Jinghong NING",
+      nameZh: "宁景虹",
       roleEn: "Ph.D. Student",
       roleZh: "博士生",
       photo: "assets/images/people/jinghong-ning.jpg",
@@ -50,6 +78,7 @@ window.LLB_PEOPLE = {
     },
     {
       name: "Haolun LUO",
+      nameZh: "罗浩伦",
       roleEn: "Ph.D. Student",
       roleZh: "博士生",
       photo: "assets/images/people/haolun-luo.jpg",
@@ -58,25 +87,19 @@ window.LLB_PEOPLE = {
       bioZh: "香港理工大学语言科学与技术学系博士生，本科毕业于四川大学听力与言语康复学专业。主要利用神经影像技术研究普通话儿童（尤其是阅读障碍与发展性语言障碍儿童）的语言习得机制。"
     },
     {
-      name: "Jingdan (Aria) YANG",
-      roleEn: "Ph.D. Student · Speech-Language Therapist",
-      roleZh: "博士生 · 言语语言治疗师",
+      name: "Jingdan YANG",
+      nameZh: "杨静丹",
+      roleEn: "Ph.D. Student · Speech Therapist",
+      roleZh: "博士生 · 言语治疗师",
+      email: "jingdan.yang@connect.polyu.hk",
+      website: "https://yjingdan.cn/",
       photo: "assets/images/people/jingdan-yang.jpg",
       photoAlt: "",
-      bioEn: "Jingdan (Aria) is a Ph.D. student in Clinical Linguistics at The Hong Kong Polytechnic University, specializing in the development of narrative assessment tools and interventions for Mandarin-speaking children with language disorders. She holds a BEd in Speech and Hearing Sciences from Beijing Language and Culture University and an Erasmus Mundus Joint Master’s degree in Clinical Linguistics (Groningen, Potsdam, and Eastern Finland). As a bilingual speech-language therapist, she provides individualized assessment and therapy across the lifespan.",
-      bioZh: "香港理工大学临床语言学博士生，专注普通话语言障碍儿童的叙事评估工具研发与循证干预研究。本科毕业于北京语言大学言语听觉科学专业，获欧盟伊拉斯谟临床语言学联合硕士学位（格罗宁根大学、波茨坦大学、东芬兰大学），同时为中英双语言语语言治疗师。"
+      bioEn: "Jingdan (Aria) is a Ph.D. student at The Hong Kong Polytechnic University, specializing in the development of narrative assessment tools and interventions for Mandarin-speaking children with language disorders. She holds a BEd in Speech and Hearing Sciences from Beijing Language and Culture University and an Erasmus Mundus Joint Master’s degree in Clinical Linguistics (Groningen, Potsdam, and Eastern Finland). As a bilingual speech-language therapist, she provides individualized assessment and therapy across the lifespan.",
+      bioZh: "香港理工大学临床语言学博士生，专注普通话语言障碍儿童的叙事评估工具研发与循证干预研究。本科毕业于北京语言大学言语听觉科学专业，获欧盟伊拉斯谟临床语言学联合硕士学位（格罗宁根大学、波茨坦大学、东芬兰大学），言语治疗师。"
     },
     {
-      name: "Jingbo ZHANG",
-      roleEn: "Ph.D. Student · Speech-Language Therapist",
-      roleZh: "博士生 · 注册言语治疗师",
-      photo: "assets/images/people/jingbo.jpg",
-      photoAlt: "assets/images/people/jingbo-alt.jpg",
-      bioEn: "Jingbo is a Ph.D. student in the Department of Language Science and Technology at The Hong Kong Polytechnic University. She received her Master’s degree in Speech and Language Sciences from University College London and is a registered speech-language therapist in both the United Kingdom and China. She is passionate about connecting research with practice to support children and adolescents with language and communication needs.",
-      bioZh: "香港理工大学语言科学与技术学系博士生，获伦敦大学学院（UCL）言语与语言科学硕士学位，为英国及中国注册言语治疗师。致力于连接临床实践与科学研究，支持有语言及沟通需求的儿童与青少年。"
-    },
-    {
-      name: "Hoi Tung Katherine CHAN",
+      name: "Katherine Hoi Tung CHAN",
       roleEn: "Ph.D. Student · Speech Therapist",
       roleZh: "博士生 · 言语治疗师",
       photo: "assets/images/people/katherine-chan.jpg",
@@ -85,18 +108,31 @@ window.LLB_PEOPLE = {
       bioZh: "香港理工大学语言科学与技术学系博士生，获本系言语治疗硕士学位并具有丰富临床经验。研究聚焦粤语学龄儿童与青少年的高阶语言及说明文语篇发展，致力于为有言语、语言及沟通障碍的学生研发临床评估工具。"
     },
     {
+      name: "Jingbo ZHANG",
+      nameZh: "张景博",
+      roleEn: "Ph.D. Student · Speech Therapist",
+      roleZh: "博士生 · 言语治疗师",
+      photo: "assets/images/people/jingbo.jpg",
+      photoAlt: "assets/images/people/jingbo-alt.jpg",
+      bioEn: "Jingbo is a Ph.D. student in the Department of Language Science and Technology at The Hong Kong Polytechnic University. She received her Master’s degree in Speech and Language Sciences from University College London and is a registered speech-language therapist in both the United Kingdom and China. She is passionate about connecting research with practice to support children and adolescents with language and communication needs.",
+      bioZh: "香港理工大学语言科学与技术学系博士生，获伦敦大学学院（UCL）言语与语言科学硕士学位，为英国及中国注册言语治疗师。致力于连接临床实践与科学研究，支持有语言及沟通需求的儿童与青少年。"
+    },
+    {
       name: "Mingyue TANG",
+      nameZh: "汤明月",
       roleEn: "Ph.D. Student",
       roleZh: "博士生",
-      photo: "assets/images/people/mingyue-tang.jpg",
+      photo: "assets/images/people/mingyue-tang-portrait.jpg",
       photoAlt: "assets/images/people/mingyue-tang-alt.jpg",
       bioEn: "Mingyue is a Ph.D. student in the Department of Language Science and Technology at The Hong Kong Polytechnic University. She obtained her master’s degree in Linguistics and Applied Linguistics at Nanjing Normal University, examining metalinguistic awareness and literacy skills in primary Mandarin-speaking children. Her current research focuses on narrative abilities and literacy development in Mandarin-speaking children, especially those with developmental language disorder.",
       bioZh: "香港理工大学语言科学与技术学系博士生，南京师范大学语言学及应用语言学硕士。当前研究聚焦普通话儿童（尤其是发展性语言障碍儿童）的叙事能力与读写发展。"
     },
     {
       name: "Jiahan CHEN",
+      nameZh: "陈嘉涵",
       roleEn: "Ph.D. Student",
       roleZh: "博士生",
+      email: "gc-jiahan.chen@connect.polyu.hk",
       photo: "assets/images/people/jiahan-chen.jpg",
       photoAlt: "assets/images/people/jiahan-chen-alt.jpg",
       bioEn: "Jiahan is a Ph.D. student in the Department of Language Science and Technology at The Hong Kong Polytechnic University. She obtained her MSc in Language Sciences from University College London. Her research investigates the closed-loop neural mechanisms underlying syntactic processing in the developing brain, integrating neuroimaging and stimulation techniques to characterize shared neural circuitry across developmental disorders.",
@@ -104,6 +140,7 @@ window.LLB_PEOPLE = {
     },
     {
       name: "Yunqi (Lizzie)",
+      nameZh: "何云祺",
       roleEn: "Ph.D. Student",
       roleZh: "博士生",
       photo: "assets/images/people/yunqi-lizzie.jpg",
@@ -113,6 +150,7 @@ window.LLB_PEOPLE = {
     },
     {
       name: "Tong LI",
+      nameZh: "李彤",
       roleEn: "Ph.D. Student",
       roleZh: "博士生",
       photo: "assets/images/people/tong-li.jpg",
@@ -122,6 +160,7 @@ window.LLB_PEOPLE = {
     },
     {
       name: "Jiaxin CHEN",
+      category: "ra",
       roleEn: "Full-time Research Assistant",
       roleZh: "全职研究助理",
       photo: "assets/images/people/jiaxin-chen.jpg",
@@ -131,6 +170,7 @@ window.LLB_PEOPLE = {
     },
     {
       name: "Claudia",
+      category: "ra",
       roleEn: "Part-time Research Assistant",
       roleZh: "兼职研究助理",
       photo: "assets/images/people/claudia.jpg",

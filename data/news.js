@@ -1,3 +1,4 @@
+// Optional `image` field controls the homepage news carousel photo (falls back to PolyU campus photo if blank).
 window.LLB_NEWS = [
   {
     date: "2026-01",
@@ -5,6 +6,7 @@ window.LLB_NEWS = [
     titleZh: "2026 年 1 月启动香港儿童多维能力评估新研究",
     summaryEn: "Our lab is recruiting Cantonese-speaking children aged 4–9 (both typically developing and with ASD) for a comprehensive study on social skills, attention, IQ, Chinese story listening, and vocabulary acquisition.",
     summaryZh: "实验室现招募 4–9 岁粤语儿童（含典型发育及自闭症谱系儿童）参与多维能力评估研究，涵盖故事听力理解、词汇学习、注意力、社交技能与智力评估。",
+    image: "assets/images/polyu-campus.jpg",
     link: "participate.html"
   },
   {

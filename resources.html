@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-en="Resources &amp; News | LLB Lab — PolyU" data-zh="学术资源与动态 | LLB Lab — 香港理工大学">Resources &amp; News | LLB Lab — PolyU</title>
-  <meta name="description" content="Open linguistic databases, Chinese/multilingual assessment tools, collaborator labs, and news archive from LLB Lab.">
+  <title data-en="Resources | LLB Lab" data-zh="学术资源 | LLB Lab">Resources | LLB Lab</title>
+  <meta name="description" content="Open linguistic databases, Chinese/multilingual assessment tools, and partner laboratories from LLB Lab.">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <meta name="theme-color" content="#7A1C32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/i18n.js" defer></script>
-  <script src="data/news.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
@@ -37,11 +36,12 @@
       <div class="nav__controls">
         <nav class="navlinks" data-nav-links aria-label="Primary">
           <a href="index.html" data-en="Home" data-zh="首页">Home</a>
-          <a href="research.html" data-en="Research" data-zh="研究项目">Research</a>
-          <a href="people.html" data-en="People" data-zh="团队成员">People</a>
-          <a href="publications.html" data-en="Publications" data-zh="学术发表">Publications</a>
-          <a href="resources.html" aria-current="page" data-en="Resources" data-zh="学术资源">Resources</a>
-          <a href="participate.html" data-en="Participate" data-zh="参与研究 / 加入我们">Participate</a>
+          <a href="people.html" data-en="People" data-zh="成员">People</a>
+          <a href="research.html" data-en="Research" data-zh="研究">Research</a>
+          <a href="publications.html" data-en="Publications" data-zh="发表">Publications</a>
+          <a href="resources.html" aria-current="page" data-en="Resources" data-zh="资源">Resources</a>
+          <a href="news.html" data-en="News" data-zh="新闻动态">News</a>
+          <a href="participate.html" data-en="Participate" data-zh="参与和加入">Participate</a>
         </nav>
         <button class="lang-btn" type="button" data-lang-toggle aria-label="切换到中文" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
@@ -57,9 +57,8 @@
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
-        <p class="eyebrow" data-en="Open Science &amp; Community" data-zh="开放资源与学术网络">Open Science &amp; Community</p>
-        <h1 class="page-hero__title" data-en="Tools, References &amp; Lab News" data-zh="评估工具、文献资源与动态归档">Tools, References &amp; Lab News</h1>
-        <p class="page-hero__desc" data-en="Curated databases and clinical references for assessing Chinese-speaking and multilingual children, partner laboratories, and our lab news archive." data-zh="面向汉语与多语儿童语言研究及临床实践的常用语料库、评估工具与关键文献，以及合作实验室链接与实验室新闻归档。">Curated databases and clinical references for assessing Chinese-speaking and multilingual children, partner laboratories, and our lab news archive.</p>
+        <h1 class="page-hero__title" data-en="Resources" data-zh="学术资源">Resources</h1>
+        <p class="page-hero__desc" data-en="Public corpora, assessment references, and partner laboratories for Chinese and multilingual research." data-zh="面向汉语与多语研究的公开语料库、临床参考文献及合作实验室。">Public corpora, assessment references, and partner laboratories for Chinese and multilingual research.</p>
       </div>
     </section>
 
@@ -72,6 +71,9 @@
 
         <div class="grid-2">
           <article class="card">
+            <div class="card__spot">
+              <img src="assets/images/resources/res-multipic.jpg" alt="MultiPic Picture Naming Stimuli" loading="lazy">
+            </div>
             <span class="card__tag" data-en="Database" data-zh="图库">Database</span>
             <h3 class="card__title">The Multilingual Picture Database (MultiPic)</h3>
             <p class="card__body" data-en="Standardized picture stimuli and naming norms across multiple languages for experimental and clinical language research." data-zh="跨语言标准化图片刺激与命名常模数据库，适用于实验与临床语言研究。">Standardized picture stimuli and naming norms across multiple languages for experimental and clinical language research.</p>
@@ -82,6 +84,9 @@
           </article>
 
           <article class="card">
+            <div class="card__spot">
+              <img src="assets/images/resources/res-ccloww.jpg" alt="CCLOWW Children's Storybook Corpus" loading="lazy">
+            </div>
             <span class="card__tag" data-en="Database" data-zh="字词库">Database</span>
             <h3 class="card__title">Chinese Children’s Lexicon of Written Words (CCLOWW)</h3>
             <p class="card__body" data-en="Based on 2,131 topic-rich Simplified Chinese children’s storybooks and literature, providing word frequency indices across three grade bands (Grade 2 &amp; below, Grades 3–4, Grades 5–6)." data-zh="基于 2,131 本简体中文儿童绘本与文学读物构建，提供小学二年级及以下、三至四年级、五至六年级三个学段的儿童书面词频指标。">Based on 2,131 topic-rich Simplified Chinese children’s storybooks and literature, providing word frequency indices across three grade bands (Grade 2 &amp; below, Grades 3–4, Grades 5–6).</p>
@@ -92,6 +97,33 @@
           </article>
 
           <article class="card">
+            <div class="card__spot">
+              <svg viewBox="0 0 240 130" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="max-height:132px;width:auto;">
+                <!-- Lexical Network Graph -->
+                <line x1="36" y1="42" x2="72" y2="26" stroke="#2E4D64" opacity="0.55"/>
+                <line x1="72" y1="26" x2="108" y2="54" stroke="#2E4D64" opacity="0.55"/>
+                <line x1="36" y1="42" x2="64" y2="88" stroke="#2E4D64" opacity="0.55"/>
+                <line x1="64" y1="88" x2="108" y2="54" stroke="#7A1C32" opacity="0.7"/>
+                <line x1="72" y1="26" x2="64" y2="88" stroke="#2E4D64" opacity="0.35"/>
+                <line x1="108" y1="54" x2="100" y2="104" stroke="#2E4D64" opacity="0.55"/>
+                <line x1="64" y1="88" x2="100" y2="104" stroke="#2E4D64" opacity="0.55"/>
+                <line x1="36" y1="42" x2="22" y2="74" stroke="#2E4D64" opacity="0.4"/>
+                <circle cx="36" cy="42" r="6" stroke="#2E4D64" fill="#fff"/>
+                <circle cx="72" cy="26" r="8" stroke="#7A1C32" fill="#fff"/>
+                <circle cx="72" cy="26" r="3" fill="#7A1C32"/>
+                <circle cx="108" cy="54" r="7" stroke="#2E4D64" fill="#fff"/>
+                <circle cx="64" cy="88" r="6" stroke="#2E4D64" fill="#fff"/>
+                <circle cx="100" cy="104" r="4.5" stroke="#7A1C32" fill="#fff"/>
+                <circle cx="22" cy="74" r="4" stroke="#2E4D64" fill="#fff"/>
+                <!-- Frequency Distribution Bars -->
+                <line x1="142" y1="102" x2="224" y2="102" stroke="#2E4D64"/>
+                <rect x="150" y="76" width="10" height="26" rx="1.5" stroke="#2E4D64"/>
+                <rect x="166" y="48" width="10" height="54" rx="1.5" stroke="#7A1C32"/>
+                <rect x="182" y="30" width="10" height="72" rx="1.5" stroke="#2E4D64"/>
+                <rect x="198" y="62" width="10" height="40" rx="1.5" stroke="#2E4D64" stroke-dasharray="2 2"/>
+                <rect x="214" y="84" width="10" height="18" rx="1.5" stroke="#7A1C32"/>
+              </svg>
+            </div>
             <span class="card__tag" data-en="Database" data-zh="词汇统计库">Database</span>
             <h3 class="card__title">Database of Word-Level Statistics (DoWLS)</h3>
             <p class="card__body" data-en="Comprehensive statistics of modern Chinese vocabulary, including phonological density, syllable length, network measures across 16 segmentation schemas, part of speech, homophony, and lexical frequency." data-zh="提供现代汉语词汇的多维统计特征，包括语音密度、音节长度、16 种分词方案下的语义/语音网络指标、词性、同音词及词频。">Comprehensive statistics of modern Chinese vocabulary, including phonological density, syllable length, network measures across 16 segmentation schemas, part of speech, homophony, and lexical frequency.</p>
@@ -102,6 +134,9 @@
           </article>
 
           <article class="card">
+            <div class="card__spot">
+              <img src="assets/images/resources/res-phonology.jpg" alt="Phonological Development Speech Science Diagram" loading="lazy">
+            </div>
             <span class="card__tag card__tag--slate" data-en="Clinical Tool" data-zh="临床工具">Clinical Tool</span>
             <h3 class="card__title">Phonological Development Tools &amp; Cross-Linguistic Phonology Project</h3>
             <p class="card__body" data-en="By May Bernhardt — free phonological assessment tools, tutorials, and Mandarin test materials &amp; activities in over 14 languages." data-zh="由 May Bernhardt 团队维护，提供包括普通话在内的 14 种以上语言免费音系评估工具、视频教程及测试活动材料。">By May Bernhardt — free phonological assessment tools, tutorials, and Mandarin test materials &amp; activities in over 14 languages.</p>
@@ -118,35 +153,74 @@
         </div>
 
         <div class="grid-2">
-          <article class="card">
-            <h3 class="card__title">The Phonological Acquisition of Putonghua (Modern Standard Chinese)</h3>
-            <p class="card__body">Zhu Hua &amp; Barbara Dodd (2000) — Investigates phonological acquisition in 129 monolingual Putonghua-speaking children (tones, syllable-final consonants/vowels, syllable-initial consonants).</p>
-            <div class="card__footer">
-              <a class="pub-doi" href="https://www.researchgate.net/publication/12575280_The_phonological_acquisition_of_Putonghua_Modern_Standard_Chinese" target="_blank" rel="noopener" data-en="Article ↗" data-zh="查看文献 ↗">Article ↗</a>
+          <article class="card card--media-row">
+            <div class="card__thumb-pattern">
+              <svg viewBox="0 0 64 64" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="22" x2="22" y2="22" stroke="#7A1C32"/>
+                <line x1="26" y1="38" x2="34" y2="18" stroke="#2E4D64"/>
+                <polyline points="38,28 43,38 50,22" stroke="#7A1C32"/>
+                <line x1="14" y1="48" x2="50" y2="48" stroke="#2E4D64" opacity="0.45"/>
+              </svg>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.45rem;height:100%;">
+              <h3 class="card__title">The Phonological Acquisition of Putonghua (Modern Standard Chinese)</h3>
+              <p class="card__body">Zhu Hua &amp; Barbara Dodd (2000) — Investigates phonological acquisition in 129 monolingual Putonghua-speaking children (tones, syllable-final consonants/vowels, syllable-initial consonants).</p>
+              <div class="card__footer">
+                <a class="pub-doi" href="https://www.researchgate.net/publication/12575280_The_phonological_acquisition_of_Putonghua_Modern_Standard_Chinese" target="_blank" rel="noopener" data-en="Article ↗" data-zh="查看文献 ↗">Article ↗</a>
+              </div>
             </div>
           </article>
 
-          <article class="card">
-            <h3 class="card__title">A Review of Phonological Development of Mandarin-Speaking Children</h3>
-            <p class="card__body">Xin Xin Li &amp; Carol K. S. To (2017) — Synthesizes 12 studies over 45 years examining phonological development in Mandarin-speaking children (AJSLP).</p>
-            <div class="card__footer">
-              <a class="pub-doi" href="https://ajslp.pubs.asha.org/article.aspx?articleid=2657618" target="_blank" rel="noopener" data-en="AJSLP Article ↗" data-zh="AJSLP 论文 ↗">AJSLP Article ↗</a>
+          <article class="card card--media-row">
+            <div class="card__thumb-pattern">
+              <svg viewBox="0 0 64 64" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="14" y="12" width="32" height="40" rx="3" stroke="#2E4D64"/>
+                <path d="M22 24h16M22 32h16M22 40h10" stroke="#2E4D64"/>
+                <circle cx="44" cy="40" r="8" stroke="#7A1C32" fill="#fff"/>
+                <line x1="49" y1="46" x2="55" y2="52" stroke="#7A1C32"/>
+              </svg>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.45rem;height:100%;">
+              <h3 class="card__title">A Review of Phonological Development of Mandarin-Speaking Children</h3>
+              <p class="card__body">Xin Xin Li &amp; Carol K. S. To (2017) — Synthesizes 12 studies over 45 years examining phonological development in Mandarin-speaking children (AJSLP).</p>
+              <div class="card__footer">
+                <a class="pub-doi" href="https://ajslp.pubs.asha.org/article.aspx?articleid=2657618" target="_blank" rel="noopener" data-en="AJSLP Article ↗" data-zh="AJSLP 论文 ↗">AJSLP Article ↗</a>
+              </div>
             </div>
           </article>
 
-          <article class="card">
-            <h3 class="card__title">Multilingual Children with Speech Sound Disorders: Position Paper</h3>
-            <p class="card__body">International Expert Panel on Multilingual Children’s Speech (2012) — Evidence-based policy and practice guidelines for SLPs, educators, and families.</p>
-            <div class="card__footer">
-              <a class="pub-doi" href="http://www.csu.edu.au/research/multilingual-speech/position-paper" target="_blank" rel="noopener" data-en="Position Paper ↗" data-zh="立场文件 ↗">Position Paper ↗</a>
+          <article class="card card--media-row">
+            <div class="card__thumb-pattern">
+              <svg viewBox="0 0 64 64" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="32" cy="32" r="20" stroke="#2E4D64"/>
+                <ellipse cx="32" cy="32" rx="9" ry="20" stroke="#7A1C32"/>
+                <line x1="12" y1="32" x2="52" y2="32" stroke="#2E4D64"/>
+              </svg>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.45rem;height:100%;">
+              <h3 class="card__title">Multilingual Children with Speech Sound Disorders: Position Paper</h3>
+              <p class="card__body">International Expert Panel on Multilingual Children’s Speech (2012) — Evidence-based policy and practice guidelines for SLPs, educators, and families.</p>
+              <div class="card__footer">
+                <a class="pub-doi" href="http://www.csu.edu.au/research/multilingual-speech/position-paper" target="_blank" rel="noopener" data-en="Position Paper ↗" data-zh="立场文件 ↗">Position Paper ↗</a>
+              </div>
             </div>
           </article>
 
-          <article class="card">
-            <h3 class="card__title">Multilingual Aspects of Speech Sound Disorders in Children</h3>
-            <p class="card__body">Edited by Sharynne McLeod &amp; Brian Goldstein — 30 chapters by 44 authors bridging research and clinical practice in multilingual speech sound disorders.</p>
-            <div class="card__footer">
-              <a class="pub-doi" href="http://www.multilingual-matters.com/display.asp?sort=sort_date/d&amp;sf1=title_exact&amp;st1=multilingualaspectsofspeechsounddisordersinchildren" target="_blank" rel="noopener" data-en="Book Details ↗" data-zh="书籍信息 ↗">Book Details ↗</a>
+          <article class="card card--media-row">
+            <div class="card__thumb-pattern">
+              <svg viewBox="0 0 64 64" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 14h28a4 4 0 0 1 4 4v32H20a4 4 0 0 1-4-4V14z" stroke="#2E4D64"/>
+                <path d="M16 46a4 4 0 0 1 4-4h28" stroke="#7A1C32"/>
+                <line x1="26" y1="24" x2="40" y2="24" stroke="#7A1C32"/>
+                <line x1="26" y1="31" x2="36" y2="31" stroke="#2E4D64"/>
+              </svg>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.45rem;height:100%;">
+              <h3 class="card__title">Multilingual Aspects of Speech Sound Disorders in Children</h3>
+              <p class="card__body">Edited by Sharynne McLeod &amp; Brian Goldstein — 30 chapters by 44 authors bridging research and clinical practice in multilingual speech sound disorders.</p>
+              <div class="card__footer">
+                <a class="pub-doi" href="http://www.multilingual-matters.com/display.asp?sort=sort_date/d&amp;sf1=title_exact&amp;st1=multilingualaspectsofspeechsounddisordersinchildren" target="_blank" rel="noopener" data-en="Book Details ↗" data-zh="书籍信息 ↗">Book Details ↗</a>
+              </div>
             </div>
           </article>
         </div>
@@ -161,49 +235,47 @@
         </div>
 
         <div class="alumni-featured">
-          <div class="alumni-item">
+          <div class="alumni-item alumni-item--with-crest">
+            <span class="lab-crest" aria-hidden="true">QL</span>
             <div><p class="alumni-item__name">QLAB</p><p class="alumni-item__pos">Language Acquisition and Brain Lab — University of Delaware</p></div>
             <a class="btn btn--outline btn--sm" href="https://sites.udel.edu/q-lab/" target="_blank" rel="noopener">Visit ↗</a>
           </div>
-          <div class="alumni-item">
+          <div class="alumni-item alumni-item--with-crest">
+            <span class="lab-crest" aria-hidden="true">SL</span>
             <div><p class="alumni-item__name">SLAM Lab</p><p class="alumni-item__pos">Speech Language Acquisition and Multilingualism Lab — University of Delaware</p></div>
             <a class="btn btn--outline btn--sm" href="https://sites.udel.edu/slam-lab/" target="_blank" rel="noopener">Visit ↗</a>
           </div>
-          <div class="alumni-item">
+          <div class="alumni-item alumni-item--with-crest">
+            <span class="lab-crest" aria-hidden="true">BL</span>
             <div><p class="alumni-item__name">BOLD Lab</p><p class="alumni-item__pos">Brain Organization for Language and Literacy Development Lab — University of Delaware</p></div>
             <a class="btn btn--outline btn--sm" href="https://sites.udel.edu/boldlab/" target="_blank" rel="noopener">Visit ↗</a>
           </div>
-          <div class="alumni-item">
+          <div class="alumni-item alumni-item--with-crest">
+            <span class="lab-crest" aria-hidden="true">TL</span>
             <div><p class="alumni-item__name">TELL Lab</p><p class="alumni-item__pos">Treatment Efficacy and Learning Lab — University of Delaware</p></div>
             <a class="btn btn--outline btn--sm" href="https://sites.udel.edu/chs-tell/" target="_blank" rel="noopener">Visit ↗</a>
           </div>
-          <div class="alumni-item">
+          <div class="alumni-item alumni-item--with-crest">
+            <span class="lab-crest" aria-hidden="true">WL</span>
             <div><p class="alumni-item__name">Word Learning Lab</p><p class="alumni-item__pos">Boys Town National Research Hospital</p></div>
             <a class="btn btn--outline btn--sm" href="https://www.boystownhospital.org/research/ChildhoodDeafnessLanguageLearningResearch/Pages/Word-Learning-Laboratory.aspx" target="_blank" rel="noopener">Visit ↗</a>
           </div>
-          <div class="alumni-item">
+          <div class="alumni-item alumni-item--with-crest">
+            <span class="lab-crest" aria-hidden="true">LA</span>
             <div><p class="alumni-item__name">LLA Lab</p><p class="alumni-item__pos">Language Learning and Assessment Lab — UT San Antonio</p></div>
             <a class="btn btn--outline btn--sm" href="https://utsallalab.wordpress.com/about/" target="_blank" rel="noopener">Visit ↗</a>
           </div>
-          <div class="alumni-item">
+          <div class="alumni-item alumni-item--with-crest">
+            <span class="lab-crest" aria-hidden="true">HL</span>
             <div><p class="alumni-item__name">HABLA Lab</p><p class="alumni-item__pos">Human Abilities in Bilingual Language Acquisition — University of California</p></div>
             <a class="btn btn--outline btn--sm" href="https://hablalab.wordpress.com/" target="_blank" rel="noopener">Visit ↗</a>
           </div>
-          <div class="alumni-item">
+          <div class="alumni-item alumni-item--with-crest">
+            <span class="lab-crest" aria-hidden="true">BC</span>
             <div><p class="alumni-item__name">BLC Lab</p><p class="alumni-item__pos">Brain, Language, and Computation Lab — Pennsylvania State University</p></div>
             <a class="btn btn--outline btn--sm" href="http://blclab.org/" target="_blank" rel="noopener">Visit ↗</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- NEWS ARCHIVE -->
-    <section class="band" id="news">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-en="Lab News Archive" data-zh="实验室新闻与动态归档">Lab News Archive</h2>
-        </div>
-        <div class="news-list" data-news-list></div>
       </div>
     </section>
   </main>
