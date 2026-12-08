@@ -94,7 +94,7 @@ window.LLB_PEOPLE = {
       email: "jingdan.yang@connect.polyu.hk",
       website: "https://yjingdan.cn/",
       photo: "assets/images/people/jingdan-yang.jpg",
-      photoAlt: "",
+      photoAlt: "assets/images/people/jingdan-yang-alt.jpg",
       bioEn: "Jingdan (Aria) is a Ph.D. student at The Hong Kong Polytechnic University, specializing in the development of narrative assessment tools and interventions for Mandarin-speaking children with language disorders. She holds a BEd in Speech and Hearing Sciences from Beijing Language and Culture University and an Erasmus Mundus Joint Master’s degree in Clinical Linguistics (Groningen, Potsdam, and Eastern Finland). As a bilingual speech-language therapist, she provides individualized assessment and therapy across the lifespan.",
       bioZh: "香港理工大学临床语言学博士生，专注普通话语言障碍儿童的叙事评估工具研发与循证干预研究。本科毕业于北京语言大学言语听觉科学专业，获欧盟伊拉斯谟临床语言学联合硕士学位（格罗宁根大学、波茨坦大学、东芬兰大学），言语治疗师。"
     },
