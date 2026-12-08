@@ -167,16 +167,6 @@ window.LLB_PEOPLE = {
       photoAlt: "assets/images/people/jiaxin-chen-alt.jpg",
       bioEn: "Jiaxin is a full-time Research Assistant in the Department of Language Science and Technology at The Hong Kong Polytechnic University. She holds an MA in Linguistics from University College London. Her research interests lie in the cognitive and neural mechanisms underlying language comprehension and acquisition.",
       bioZh: "香港理工大学语言科学与技术学系全职研究助理，伦敦大学学院（UCL）语言学硕士。研究兴趣为语言理解与习得背后的认知及神经机制。"
-    },
-    {
-      name: "Claudia",
-      category: "ra",
-      roleEn: "Part-time Research Assistant",
-      roleZh: "兼职研究助理",
-      photo: "assets/images/people/claudia.jpg",
-      photoAlt: "",
-      bioEn: "Claudia is a Part-time Research Assistant in the LLB Lab at The Hong Kong Polytechnic University. She obtained her Bachelor’s degree in Linguistics and Psychology from The University of Hong Kong. She is interested in child language learning and SEN education.",
-      bioZh: "香港理工大学语言学习与双语实验室兼职研究助理，香港大学语言学及心理学学士，研究兴趣为儿童语言学习与特殊教育需要（SEN）。"
     }
   ],
 
