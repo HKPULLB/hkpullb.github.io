@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-en="LLB Lab — PolyU" data-zh="LLB Lab 语言学习与双语实验室 — 香港理工大学">LLB Lab — PolyU</title>
+  <title data-en="LLB Lab — PolyU" data-zh="LLB Lab 语言学习与双语实验室 — 香港理工大学" data-zh-hant="LLB Lab 語言學習與雙語實驗室 — 香港理工大學">LLB Lab — PolyU</title>
   <meta name="description" content="The Language Learning and Bilingualism Lab (LLB Lab) at The Hong Kong Polytechnic University, directed by Prof. Li Sheng, investigates language development, language disorders, and bilingualism.">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <meta name="theme-color" content="#7A1C32">
@@ -15,11 +15,11 @@
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
+  <a class="skip" href="#main" data-en="Skip to content" data-zh="跳至正文" data-zh-hant="跳至正文">Skip to content</a>
 
   <div class="topbar">
     <div class="wrap topbar__inner">
-      <span data-en="Department of Language Science and Technology · The Hong Kong Polytechnic University" data-zh="香港理工大学 · 语言科学与技术学系">Department of Language Science and Technology · The Hong Kong Polytechnic University</span>
+      <span data-en="Department of Language Science and Technology · The Hong Kong Polytechnic University" data-zh="香港理工大学 · 语言科学与技术学系" data-zh-hant="香港理工大學 · 語言科學與技術學系">Department of Language Science and Technology · The Hong Kong Polytechnic University</span>
       <a href="mailto:dr-li.sheng@polyu.edu.hk">dr-li.sheng@polyu.edu.hk</a>
     </div>
   </div>
@@ -30,25 +30,26 @@
         <img class="brand__logo" src="assets/images/logo.png" alt="LLB Lab Logo">
         <span class="brand__text">
           <span class="brand__name">LLB Lab</span>
-          <span class="brand__sub" data-en="Language Learning &amp; Bilingualism" data-zh="语言学习与双语实验室">Language Learning &amp; Bilingualism</span>
+          <span class="brand__sub" data-en="Language Learning &amp; Bilingualism" data-zh="语言学习与双语实验室" data-zh-hant="語言學習與雙語實驗室">Language Learning &amp; Bilingualism</span>
         </span>
       </a>
 
       <div class="nav__controls">
         <nav class="navlinks" data-nav-links aria-label="Primary">
-          <a href="index.html" aria-current="page" data-en="Home" data-zh="首页">Home</a>
-          <a href="people.html" data-en="People" data-zh="成员">People</a>
-          <a href="research.html" data-en="Research" data-zh="研究">Research</a>
-          <a href="publications.html" data-en="Publications" data-zh="发表">Publications</a>
-          <a href="resources.html" data-en="Resources" data-zh="资源">Resources</a>
-          <a href="news.html" data-en="News" data-zh="新闻动态">News</a>
-          <a href="participate.html" data-en="Participate" data-zh="参与和加入">Participate</a>
+          <a href="index.html" aria-current="page" data-en="Home" data-zh="首页" data-zh-hant="首頁">Home</a>
+          <a href="people.html" data-en="People" data-zh="成员" data-zh-hant="成員">People</a>
+          <a href="research.html" data-en="Research" data-zh="研究" data-zh-hant="研究">Research</a>
+          <a href="publications.html" data-en="Publications" data-zh="发表" data-zh-hant="發表">Publications</a>
+          <a href="resources.html" data-en="Resources" data-zh="资源" data-zh-hant="資源">Resources</a>
+          <a href="news.html" data-en="News" data-zh="新闻动态" data-zh-hant="新聞動態">News</a>
+          <a href="participate.html" data-en="Participate" data-zh="参与和加入" data-zh-hant="參與和加入">Participate</a>
         </nav>
 
-        <button class="lang-btn" type="button" data-lang-toggle aria-label="切换到中文" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-          <span data-lang-label>中文</span>
-        </button>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-switch__btn is-active" type="button" data-lang-set="en" aria-pressed="true">EN</button>
+          <button class="lang-switch__btn" type="button" data-lang-set="zh" aria-pressed="false">简</button>
+          <button class="lang-switch__btn" type="button" data-lang-set="zh-hant" aria-pressed="false">繁</button>
+        </div>
 
         <button class="menu-btn" type="button" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -62,20 +63,26 @@
     <section class="hero">
       <div class="wrap hero__grid">
         <div>
-          <p class="eyebrow" data-en="Child Language · DLD · Bilingualism" data-zh="儿童语言 · 语言障碍 · 双语发展">Child Language · DLD · Bilingualism</p>
-          <h1 class="hero__title" data-en="Language Learning &amp; Bilingualism Lab" data-zh="语言学习与双语实验室">Language Learning &amp; Bilingualism Lab</h1>
-          <p class="hero__lead" data-en="Directed by Prof. Li Sheng at The Hong Kong Polytechnic University, investigating child language development, developmental language disorder, and bilingualism." data-zh="由盛欐教授领衔，聚焦儿童语言发展、发展性语言障碍与双语习得的实证研究与临床评估研发。">Directed by Prof. Li Sheng at The Hong Kong Polytechnic University, investigating child language development, developmental language disorder, and bilingualism.</p>
+          <p class="eyebrow" data-en="Child Language · DLD · Bilingualism" data-zh="儿童语言 · 语言障碍 · 双语发展" data-zh-hant="兒童語言 · 語言障礙 · 雙語發展">Child Language · DLD · Bilingualism</p>
+          <h1 class="hero__title" data-en="Language Learning &amp; Bilingualism Lab" data-zh="语言学习与双语实验室" data-zh-hant="語言學習與雙語實驗室">Language Learning &amp; Bilingualism Lab</h1>
+          <p class="hero__lead" data-en="Directed by Prof. Li Sheng at The Hong Kong Polytechnic University, investigating child language development, developmental language disorder, and bilingualism." data-zh="由盛欐教授领衔，聚焦儿童语言发展、发展性语言障碍与双语习得的实证研究与临床评估研发。" data-zh-hant="由盛欐教授領銜，聚焦兒童語言發展、發展性語言障礙與雙語習得的實證研究與臨床評估研發。">Directed by Prof. Li Sheng at The Hong Kong Polytechnic University, investigating child language development, developmental language disorder, and bilingualism.</p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="research.html" data-en="Explore Research" data-zh="了解研究项目">Explore Research</a>
-            <a class="btn btn--outline" href="participate.html" data-en="Participate or Join" data-zh="参与研究或加入">Participate or Join</a>
+            <a class="btn btn--primary" href="research.html" data-en="Explore Research" data-zh="了解研究项目" data-zh-hant="瞭解研究項目">Explore Research</a>
+            <a class="btn btn--outline" href="participate.html" data-en="Participate or Join" data-zh="参与研究或加入" data-zh-hant="參與研究或加入">Participate or Join</a>
           </div>
         </div>
         <div class="hero__media">
-          <div class="hero__frame">
-            <img src="assets/images/polyu-campus.jpg" alt="The Hong Kong Polytechnic University campus">
+          <div class="hero__frame hero-slider" id="hero-photo-slider" aria-roledescription="carousel" aria-label="Lab photo gallery">
+            <div class="hero-slider__track" id="hero-slider-track">
+              <div class="hero-slider__slide is-active">
+                <img src="assets/images/child1.avif" alt="Smiling young child looking through a playhouse window" style="object-position:center 22%;">
+              </div>
+            </div>
+            <button class="hero-slider__arrow hero-slider__arrow--prev" type="button" id="hero-slider-prev" aria-label="Previous photo">‹</button>
+            <button class="hero-slider__arrow hero-slider__arrow--next" type="button" id="hero-slider-next" aria-label="Next photo">›</button>
             <div class="hero__caption">
-              <span data-en="The Hong Kong Polytechnic University" data-zh="香港理工大学 · 校园">The Hong Kong Polytechnic University</span>
-              <span data-en="Dept. of LST" data-zh="语言科学与技术学系">Dept. of LST</span>
+              <span id="hero-slider-caption" data-en="" data-zh="" data-zh-hant=""></span>
+              <div class="hero-slider__dots" id="hero-slider-dots" aria-label="Choose photo"></div>
             </div>
           </div>
         </div>
@@ -86,10 +93,10 @@
     <section class="band">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-en="Mission &amp; Heritage" data-zh="实验室使命与历程">Mission &amp; Heritage</h2>
-          <a class="section-head__link" href="people.html" data-en="Meet our team →" data-zh="认识团队成员 →">Meet our team →</a>
+          <h2 data-en="Mission &amp; Heritage" data-zh="实验室使命与历程" data-zh-hant="實驗室使命與歷程">Mission &amp; Heritage</h2>
+          <a class="section-head__link" href="people.html" data-en="Meet our team →" data-zh="认识团队成员 →" data-zh-hant="認識團隊成員 →">Meet our team →</a>
         </div>
-        <p style="color:var(--ink-2);margin:0 0 0.8rem;" data-en="We investigate individual differences by studying individuals with different language learning capacities (typical learners and learners with language impairment) and diverse linguistic backgrounds (monolinguals and bilinguals). Through these investigations, we aim to clarify the contributions of both learner-internal and learner-external factors to language development, and to build evidence-based assessment and intervention tools for Chinese-speaking and multilingual populations." data-zh="我们通过比较不同语言学习能力（典型学习者与发展性语言障碍、自闭症等非典型学习者）以及不同语言背景（单语与双语学习者）的儿童与青少年，揭示学习者内部因素与外部语言环境对语言发展的共同作用，并面向汉语及多语群体研发科学、循证的语言评估与干预工具。">We investigate individual differences by studying individuals with different language learning capacities (typical learners and learners with language impairment) and diverse linguistic backgrounds (monolinguals and bilinguals). Through these investigations, we aim to clarify the contributions of both learner-internal and learner-external factors to language development, and to build evidence-based assessment and intervention tools for Chinese-speaking and multilingual populations.</p>
+        <p style="color:var(--ink-2);margin:0 0 0.8rem;" data-en="We investigate individual differences by studying individuals with different language learning capacities (typical learners and learners with language impairment) and diverse linguistic backgrounds (monolinguals and bilinguals). Through these investigations, we aim to clarify the contributions of both learner-internal and learner-external factors to language development, and to build evidence-based assessment and intervention tools for Chinese-speaking and multilingual populations." data-zh="我们通过比较不同语言学习能力（典型学习者与发展性语言障碍、自闭症等非典型学习者）以及不同语言背景（单语与双语学习者）的儿童与青少年，揭示学习者内部因素与外部语言环境对语言发展的共同作用，并面向汉语及多语群体研发科学、循证的语言评估与干预工具。" data-zh-hant="我們通過比較不同語言學習能力（典型學習者與發展性語言障礙、自閉症等非典型學習者）以及不同語言背景（單語與雙語學習者）的兒童與青少年，揭示學習者內部因素與外部語言環境對語言發展的共同作用，並面向漢語及多語群體研發科學、循證的語言評估與干預工具。">We investigate individual differences by studying individuals with different language learning capacities (typical learners and learners with language impairment) and diverse linguistic backgrounds (monolinguals and bilinguals). Through these investigations, we aim to clarify the contributions of both learner-internal and learner-external factors to language development, and to build evidence-based assessment and intervention tools for Chinese-speaking and multilingual populations.</p>
 
         <div class="timeline">
           <div class="timeline__item">
@@ -98,8 +105,8 @@
             </div>
             <div class="timeline__body">
               <p class="timeline__years">2007 – 2016</p>
-              <h3 class="timeline__place" data-en="University of Texas at Austin" data-zh="得克萨斯大学奥斯汀分校">University of Texas at Austin</h3>
-              <p class="timeline__note" data-en="LLB Lab founded by Dr. Li Sheng, launching foundational work on lexical-semantic organization and bilingual development." data-zh="盛欐教授创立 LLB Lab，开启儿童词汇语义组织与双语发展系列研究。">LLB Lab founded by Dr. Li Sheng, launching foundational work on lexical-semantic organization and bilingual development.</p>
+              <h3 class="timeline__place" data-en="University of Texas at Austin" data-zh="德克萨斯大学奥斯汀分校" data-zh-hant="德克薩斯大學奧斯汀分校">University of Texas at Austin</h3>
+              <p class="timeline__note" data-en="LLB Lab founded by Dr. Li Sheng, launching foundational work on lexical-semantic organization and bilingual development." data-zh="盛欐教授创立 LLB Lab，开启儿童词汇语义组织与双语发展系列研究。" data-zh-hant="盛欐教授創立 LLB Lab，開啟兒童詞彙語義組織與雙語發展系列研究。">LLB Lab founded by Dr. Li Sheng, launching foundational work on lexical-semantic organization and bilingual development.</p>
             </div>
           </div>
 
@@ -109,8 +116,8 @@
             </div>
             <div class="timeline__body">
               <p class="timeline__years">2016 – 2021</p>
-              <h3 class="timeline__place" data-en="University of Delaware" data-zh="特拉华大学">University of Delaware</h3>
-              <p class="timeline__note" data-en="Expanded into online bilingual assessment (MECO-LAB) and cross-linguistic studies of Mandarin developmental language disorder." data-zh="拓展在线双语语言评估（MECO-LAB）及汉语发展性语言障碍跨语言研究。">Expanded into online bilingual assessment (MECO-LAB) and cross-linguistic studies of Mandarin developmental language disorder.</p>
+              <h3 class="timeline__place" data-en="University of Delaware" data-zh="特拉华大学" data-zh-hant="特拉華大學">University of Delaware</h3>
+              <p class="timeline__note" data-en="Expanded into online bilingual assessment (MECO-LAB) and cross-linguistic studies of Mandarin developmental language disorder." data-zh="拓展在线双语语言评估（MECO-LAB）及汉语发展性语言障碍跨语言研究。" data-zh-hant="拓展線上雙語語言評估（MECO-LAB）及漢語發展性語言障礙跨語言研究。">Expanded into online bilingual assessment (MECO-LAB) and cross-linguistic studies of Mandarin developmental language disorder.</p>
             </div>
           </div>
 
@@ -119,9 +126,9 @@
               <img class="timeline__logo" src="assets/images/universities/polyu.png" alt="The Hong Kong Polytechnic University Emblem">
             </div>
             <div class="timeline__body">
-              <p class="timeline__years" data-en="2021 – Present" data-zh="2021 – 至今">2021 – Present</p>
-              <h3 class="timeline__place" data-en="The Hong Kong Polytechnic University" data-zh="香港理工大学">The Hong Kong Polytechnic University</h3>
-              <p class="timeline__note" data-en="Based in the Department of Language Science and Technology, advancing Mandarin &amp; Cantonese clinical assessment, narrative intervention, and neuroimaging research." data-zh="扎根香港理工大学语言科学与技术学系，推进普通话与粤语临床评估、叙事干预与脑成像研究。">Based in the Department of Language Science and Technology, advancing Mandarin &amp; Cantonese clinical assessment, narrative intervention, and neuroimaging research.</p>
+              <p class="timeline__years" data-en="2021 – Present" data-zh="2021 – 至今" data-zh-hant="2021 – 至今">2021 – Present</p>
+              <h3 class="timeline__place" data-en="The Hong Kong Polytechnic University" data-zh="香港理工大学" data-zh-hant="香港理工大學">The Hong Kong Polytechnic University</h3>
+              <p class="timeline__note" data-en="Based in the Department of Language Science and Technology, advancing Mandarin &amp; Cantonese clinical assessment, narrative intervention, and neuroimaging research." data-zh="扎根香港理工大学语言科学与技术学系，推进普通话与粤语临床评估、叙事干预与脑成像研究。" data-zh-hant="扎根香港理工大學語言科學與技術學系，推進普通話與粵語臨床評估、敘事干預與腦成像研究。">Based in the Department of Language Science and Technology, advancing Mandarin &amp; Cantonese clinical assessment, narrative intervention, and neuroimaging research.</p>
             </div>
           </div>
         </div>
@@ -132,49 +139,49 @@
     <section class="band band--white">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-en="Research Themes" data-zh="核心研究方向">Research Themes</h2>
-          <a class="section-head__link" href="research.html" data-en="View all studies →" data-zh="查看全部项目 →">View all studies →</a>
+          <h2 data-en="Research Themes" data-zh="核心研究方向" data-zh-hant="核心研究方向">Research Themes</h2>
+          <a class="section-head__link" href="research.html" data-en="View all studies →" data-zh="查看全部项目 →" data-zh-hant="查看全部項目 →">View all studies →</a>
         </div>
 
         <div class="grid-3">
           <article class="card card--illustrated">
             <div class="card__illus">
-              <img src="assets/images/themes/theme-disorders.jpg" alt="Child language development and disorders">
+              <img src="assets/images/child5.avif" alt="Child playing with mouse puppets during storytelling" style="object-position:center 14%;">
             </div>
             <div class="card__content">
-              <span class="card__tag" data-en="Theme 01" data-zh="方向一">Theme 01</span>
-              <h3 class="card__title" data-en="Mandarin &amp; Cantonese Language Disorders" data-zh="汉语儿童语言习得与语言障碍">Mandarin &amp; Cantonese Language Disorders</h3>
-              <p class="card__body" data-en="Characterizing clinical markers, narrative performance, academic discourse, and neural mechanisms of Developmental Language Disorder (DLD) and ASD in Chinese-speaking children and youth." data-zh="探索汉语（普通话与粤语）儿童及青少年在发展性语言障碍（DLD）与自闭症谱系（ASD）中的临床标记、叙事与学术语篇发展及神经加工机制。">Characterizing clinical markers, narrative performance, academic discourse, and neural mechanisms of Developmental Language Disorder (DLD) and ASD in Chinese-speaking children and youth.</p>
+              <span class="card__tag" data-en="Theme 01" data-zh="方向一" data-zh-hant="方向一">Theme 01</span>
+              <h3 class="card__title" data-en="Mandarin &amp; Cantonese Language Disorders" data-zh="汉语儿童语言习得与语言障碍" data-zh-hant="漢語兒童語言習得與語言障礙">Mandarin &amp; Cantonese Language Disorders</h3>
+              <p class="card__body" data-en="Characterizing clinical markers, narrative performance, academic discourse, and neural mechanisms of Developmental Language Disorder (DLD) and ASD in Chinese-speaking children and youth." data-zh="探索汉语（普通话与粤语）儿童及青少年在发展性语言障碍（DLD）与自闭症谱系（ASD）中的临床标记、叙事与学术语篇发展及神经加工机制。" data-zh-hant="探索漢語（普通話與粵語）兒童及青少年在發展性語言障礙（DLD）與自閉症譜系（ASD）中的臨床標記、敘事與學術語篇發展及神經加工機制。">Characterizing clinical markers, narrative performance, academic discourse, and neural mechanisms of Developmental Language Disorder (DLD) and ASD in Chinese-speaking children and youth.</p>
               <div class="card__footer">
-                <a class="pub-doi" href="publications.html" data-en="Related papers →" data-zh="相关文献 →">Related papers →</a>
+                <a class="pub-doi" href="publications.html" data-en="Related papers →" data-zh="相关文献 →" data-zh-hant="相關文獻 →">Related papers →</a>
               </div>
             </div>
           </article>
 
           <article class="card card--illustrated">
             <div class="card__illus">
-              <img src="assets/images/themes/theme-bilingualism.jpg" alt="Bilingualism and multilingual communication">
+              <img src="assets/images/child4.avif" alt="Two children laughing together on an outdoor swing" style="object-position:center 20%;">
             </div>
             <div class="card__content">
-              <span class="card__tag card__tag--slate" data-en="Theme 02" data-zh="方向二">Theme 02</span>
-              <h3 class="card__title" data-en="Bilingualism &amp; Multilingual Assessment" data-zh="双语习得与多语评估工具研发">Bilingualism &amp; Multilingual Assessment</h3>
-              <p class="card__body" data-en="Investigating how linguistic typology and home language environments shape dual language learners’ vocabulary and grammar, and developing culturally valid assessment tools." data-zh="研究语言类型学与家庭语言环境如何影响双语儿童的词汇与语法习得，研发符合语言文化特征的多语评估方法与平台。">Investigating how linguistic typology and home language environments shape dual language learners’ vocabulary and grammar, and developing culturally valid assessment tools.</p>
+              <span class="card__tag card__tag--slate" data-en="Theme 02" data-zh="方向二" data-zh-hant="方向二">Theme 02</span>
+              <h3 class="card__title" data-en="Bilingualism &amp; Multilingual Assessment" data-zh="双语习得与多语评估工具研发" data-zh-hant="雙語習得與多語評估工具研發">Bilingualism &amp; Multilingual Assessment</h3>
+              <p class="card__body" data-en="Investigating how linguistic typology and home language environments shape dual language learners’ vocabulary and grammar, and developing culturally valid assessment tools." data-zh="研究语言类型学与家庭语言环境如何影响双语儿童的词汇与语法习得，研发符合语言文化特征的多语评估方法与平台。" data-zh-hant="研究語言類型學與家庭語言環境如何影響雙語兒童的詞彙與語法習得，研發符合語言文化特徵的多語評估方法與平台。">Investigating how linguistic typology and home language environments shape dual language learners’ vocabulary and grammar, and developing culturally valid assessment tools.</p>
               <div class="card__footer">
-                <a class="pub-doi" href="resources.html" data-en="Tools &amp; resources →" data-zh="评估工具与资源 →">Tools &amp; resources →</a>
+                <a class="pub-doi" href="resources.html" data-en="Tools &amp; resources →" data-zh="评估工具与资源 →" data-zh-hant="評估工具與資源 →">Tools &amp; resources →</a>
               </div>
             </div>
           </article>
 
           <article class="card card--illustrated">
             <div class="card__illus">
-              <img src="assets/images/themes/theme-vocabulary.jpg" alt="Lexical-semantic and narrative learning">
+              <img src="assets/images/child3.avif" alt="Child smiling while using a tablet for interactive language learning" style="object-position:center 38%;">
             </div>
             <div class="card__content">
-              <span class="card__tag" data-en="Theme 03" data-zh="方向三">Theme 03</span>
-              <h3 class="card__title" data-en="Lexical-Semantic &amp; Narrative Learning" data-zh="词汇语义网络与叙事干预研究">Lexical-Semantic &amp; Narrative Learning</h3>
-              <p class="card__body" data-en="Examining how children with typical and atypical learning capacity acquire words, build semantic networks, and benefit from dynamic assessment and evidence-based narrative intervention." data-zh="考察典型与非典型发育儿童的词汇习得速率、语义网络构建规律，以及动态评估与循证叙事干预的临床效果。">Examining how children with typical and atypical learning capacity acquire words, build semantic networks, and benefit from dynamic assessment and evidence-based narrative intervention.</p>
+              <span class="card__tag" data-en="Theme 03" data-zh="方向三" data-zh-hant="方向三">Theme 03</span>
+              <h3 class="card__title" data-en="Lexical-Semantic &amp; Narrative Learning" data-zh="词汇语义网络与叙事干预研究" data-zh-hant="詞彙語義網絡與敘事干預研究">Lexical-Semantic &amp; Narrative Learning</h3>
+              <p class="card__body" data-en="Examining how children with typical and atypical learning capacity acquire words, build semantic networks, and benefit from dynamic assessment and evidence-based narrative intervention." data-zh="考察典型与非典型发育儿童的词汇习得速率、语义网络构建规律，以及动态评估与循证叙事干预的临床效果。" data-zh-hant="考察典型與非典型發育兒童的詞彙習得速率、語義網絡構建規律，以及動態評估與循證敘事干預的臨床效果。">Examining how children with typical and atypical learning capacity acquire words, build semantic networks, and benefit from dynamic assessment and evidence-based narrative intervention.</p>
               <div class="card__footer">
-                <a class="pub-doi" href="research.html" data-en="Current studies →" data-zh="在研项目 →">Current studies →</a>
+                <a class="pub-doi" href="research.html" data-en="Current studies →" data-zh="在研项目 →" data-zh-hant="在研項目 →">Current studies →</a>
               </div>
             </div>
           </article>
@@ -187,12 +194,12 @@
       <div class="wrap">
         <div class="contact-box">
           <div>
-            <h2 data-en="Participate or Join Us" data-zh="参与研究或加入我们">Participate or Join Us</h2>
-            <p data-en="We warmly welcome Hong Kong and Mandarin/Cantonese-speaking families to join our ongoing child &amp; youth studies, as well as prospective students and research interns." data-zh="我们诚挚欢迎香港及普通话/粤语家庭报名参与正在招募的儿童与青少年语言研究，也欢迎有志于儿童语言与言语病理学研究的同学申请加入。">We warmly welcome Hong Kong and Mandarin/Cantonese-speaking families to join our ongoing child &amp; youth studies, as well as prospective students and research interns.</p>
+            <h2 data-en="Participate or Join Us" data-zh="参与研究或加入我们" data-zh-hant="參與研究或加入我們">Participate or Join Us</h2>
+            <p data-en="We warmly welcome Hong Kong and Mandarin/Cantonese-speaking families to join our ongoing child &amp; youth studies, as well as prospective students and research interns." data-zh="我们诚挚欢迎香港及普通话/粤语家庭报名参与正在招募的儿童与青少年语言研究，也欢迎有志于儿童语言与言语病理学研究的同学申请加入。" data-zh-hant="我們誠摯歡迎香港及普通話/粵語家庭報名參與正在招募的兒童與青少年語言研究，也歡迎有志於兒童語言與言語病理學研究的同學申請加入。">We warmly welcome Hong Kong and Mandarin/Cantonese-speaking families to join our ongoing child &amp; youth studies, as well as prospective students and research interns.</p>
           </div>
           <div style="display:flex;gap:.65rem;flex-wrap:wrap;">
-            <a class="btn btn--light" href="participate.html#studies" data-en="Join a Study" data-zh="家庭参与研究">Join a Study</a>
-            <a class="btn btn--outline" style="color:#fff;border-color:rgba(255,255,255,.55);background:transparent;" href="participate.html#join" data-en="Join Our Team" data-zh="申请加入团队">Join Our Team</a>
+            <a class="btn btn--light" href="participate.html#studies" data-en="Join a Study" data-zh="家庭参与研究" data-zh-hant="家庭參與研究">Join a Study</a>
+            <a class="btn btn--outline" style="color:#fff;border-color:rgba(255,255,255,.55);background:transparent;" href="participate.html#join" data-en="Join Our Team" data-zh="申请加入团队" data-zh-hant="申請加入團隊">Join Our Team</a>
           </div>
         </div>
       </div>
@@ -203,32 +210,32 @@
     <div class="wrap">
       <div class="footer__grid">
         <div>
-          <p class="footer__title" data-en="Language Learning &amp; Bilingualism Lab" data-zh="语言学习与双语实验室（LLB Lab）">Language Learning &amp; Bilingualism Lab</p>
-          <p style="margin:0 0 .4rem;" data-en="Department of Language Science and Technology, The Hong Kong Polytechnic University, Hung Hom, Kowloon, Hong Kong." data-zh="香港九龙红磡 香港理工大学 语言科学与技术学系">Department of Language Science and Technology, The Hong Kong Polytechnic University, Hung Hom, Kowloon, Hong Kong.</p>
+          <p class="footer__title" data-en="Language Learning &amp; Bilingualism Lab" data-zh="语言学习与双语实验室（LLB Lab）" data-zh-hant="語言學習與雙語實驗室（LLB Lab）">Language Learning &amp; Bilingualism Lab</p>
+          <p style="margin:0 0 .4rem;" data-en="Department of Language Science and Technology, The Hong Kong Polytechnic University, Hung Hom, Kowloon, Hong Kong." data-zh="香港九龙红磡 香港理工大学 语言科学与技术学系" data-zh-hant="香港九龍紅磡 香港理工大學 語言科學與技術學系">Department of Language Science and Technology, The Hong Kong Polytechnic University, Hung Hom, Kowloon, Hong Kong.</p>
           <p style="margin:0;"><a href="mailto:dr-li.sheng@polyu.edu.hk">dr-li.sheng@polyu.edu.hk</a></p>
         </div>
         <div>
-          <p class="footer__title" data-en="Explore" data-zh="快速导航">Explore</p>
+          <p class="footer__title" data-en="Explore" data-zh="快速导航" data-zh-hant="快速導航">Explore</p>
           <ul class="footer__links">
-            <li><a href="people.html" data-en="People" data-zh="成员">People</a></li>
-            <li><a href="research.html" data-en="Research" data-zh="研究">Research</a></li>
-            <li><a href="publications.html" data-en="Publications" data-zh="发表">Publications</a></li>
-            <li><a href="resources.html" data-en="Resources" data-zh="资源">Resources</a></li>
-            <li><a href="news.html" data-en="News" data-zh="新闻动态">News</a></li>
+            <li><a href="people.html" data-en="People" data-zh="成员" data-zh-hant="成員">People</a></li>
+            <li><a href="research.html" data-en="Research" data-zh="研究" data-zh-hant="研究">Research</a></li>
+            <li><a href="publications.html" data-en="Publications" data-zh="发表" data-zh-hant="發表">Publications</a></li>
+            <li><a href="resources.html" data-en="Resources" data-zh="资源" data-zh-hant="資源">Resources</a></li>
+            <li><a href="news.html" data-en="News" data-zh="新闻动态" data-zh-hant="新聞動態">News</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer__title" data-en="Get Involved" data-zh="参与与联系">Get Involved</p>
+          <p class="footer__title" data-en="Get Involved" data-zh="参与与联系" data-zh-hant="參與與聯絡">Get Involved</p>
           <ul class="footer__links">
-            <li><a href="participate.html#studies" data-en="Participate in a Study" data-zh="报名参与研究">Participate in a Study</a></li>
-            <li><a href="participate.html#join" data-en="Join Our Team" data-zh="加入实验室">Join Our Team</a></li>
-            <li><a href="https://www.polyu.edu.hk/lst/" target="_blank" rel="noopener" data-en="PolyU Dept. of LST ↗" data-zh="香港理工大学语言科学与技术学系 ↗">PolyU Dept. of LST ↗</a></li>
+            <li><a href="participate.html#studies" data-en="Participate in a Study" data-zh="报名参与研究" data-zh-hant="報名參與研究">Participate in a Study</a></li>
+            <li><a href="participate.html#join" data-en="Join Our Team" data-zh="加入实验室" data-zh-hant="加入實驗室">Join Our Team</a></li>
+            <li><a href="https://www.polyu.edu.hk/lst/" target="_blank" rel="noopener" data-en="PolyU Dept. of LST ↗" data-zh="香港理工大学语言科学与技术学系 ↗" data-zh-hant="香港理工大學語言科學與技術學系 ↗">PolyU Dept. of LST ↗</a></li>
           </ul>
         </div>
       </div>
       <div class="footer__bottom">
-        <span data-en="© 2026 Language Learning and Bilingualism Lab, The Hong Kong Polytechnic University." data-zh="© 2026 香港理工大学语言学习与双语实验室（LLB Lab）">© 2026 Language Learning and Bilingualism Lab, The Hong Kong Polytechnic University.</span>
-        <span data-en="Hosted on GitHub Pages" data-zh="托管于 GitHub Pages">Hosted on GitHub Pages</span>
+        <span data-en="© 2026 Language Learning and Bilingualism Lab, The Hong Kong Polytechnic University." data-zh="© 2026 香港理工大学语言学习与双语实验室（LLB Lab）" data-zh-hant="© 2026 香港理工大學語言學習與雙語實驗室（LLB Lab）">© 2026 Language Learning and Bilingualism Lab, The Hong Kong Polytechnic University.</span>
+        <span data-en="Hosted on GitHub Pages" data-zh="托管于 GitHub Pages" data-zh-hant="託管於 GitHub Pages">Hosted on GitHub Pages</span>
       </div>
     </div>
   </footer>

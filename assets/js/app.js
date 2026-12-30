@@ -19,6 +19,138 @@
     return (window.LLB_I18N && window.LLB_I18N.getLang()) || "en";
   }
 
+  function tUi(lang, en, zh, zhHant) {
+    if (lang === "zh-hant") return zhHant || zh;
+    if (lang === "zh") return zh;
+    return en;
+  }
+
+  function tPick(obj, base, lang) {
+    if (!obj) return "";
+    if (lang === "zh-hant") return obj[base + "ZhHant"] || obj[base + "Zh"] || obj[base + "En"] || "";
+    if (lang === "zh") return obj[base + "Zh"] || obj[base + "En"] || "";
+    return obj[base + "En"] || "";
+  }
+
+  function pickPersonName(person, lang) {
+    if (!person) return "";
+    if (person.displayName) return person.displayName;
+    if (lang === "zh-hant") return person.nameZhHant || person.nameZh || person.name || person.nameEn || "";
+    if (lang === "zh") return person.nameZh || person.name || person.nameEn || "";
+    return person.name || person.nameEn || "";
+  }
+
+  // ---- Homepage Hero Photo Slider (PolyU Campus + Original Lab Child Photos, non-overlapping with Themes) ----
+  const HERO_PHOTOS = [
+    {
+      src: "assets/images/child1.avif",
+      position: "center 22%",
+      altEn: "Smiling young child looking through a playhouse window",
+      altZh: "微笑的儿童在游戏窗框后互动",
+      altZhHant: "微笑的兒童在遊戲窗框後互動",
+      captionEn: "",
+      captionZh: "",
+      captionZhHant: ""
+    },
+    {
+      src: "assets/images/polyu-campus.jpg",
+      position: "center 50%",
+      altEn: "The Hong Kong Polytechnic University campus",
+      altZh: "香港理工大学校园",
+      altZhHant: "香港理工大學校園",
+      captionEn: "The Hong Kong Polytechnic University · Dept. of LST",
+      captionZh: "香港理工大学 · 语言科学与技术学系",
+      captionZhHant: "香港理工大學 · 語言科學與技術學系"
+    },
+    {
+      src: "assets/images/child2.avif",
+      position: "center 18%",
+      altEn: "Curious young child speaking expressively",
+      altZh: "好奇表达中的幼儿",
+      altZhHant: "好奇表達中的幼兒",
+      captionEn: "",
+      captionZh: "",
+      captionZhHant: ""
+    }
+  ];
+
+  let heroSlideIdx = 0;
+  let heroSlideTimer = null;
+  let heroSlideWired = false;
+
+  function renderHeroPhotoSlider() {
+    const slider = document.getElementById("hero-photo-slider");
+    const track = document.getElementById("hero-slider-track");
+    const dotsEl = document.getElementById("hero-slider-dots");
+    const capEl = document.getElementById("hero-slider-caption");
+    if (!slider || !track || !HERO_PHOTOS.length) return;
+
+    const lang = currentLang();
+    if (heroSlideIdx >= HERO_PHOTOS.length) heroSlideIdx = 0;
+
+    if (!track.dataset.hydrated) {
+      track.dataset.hydrated = "1";
+      track.innerHTML = HERO_PHOTOS.map(
+        (p, idx) => `
+          <div class="hero-slider__slide${idx === heroSlideIdx ? " is-active" : ""}">
+            <img src="${esc(p.src)}" alt="${esc(tPick(p, "alt", lang))}" style="object-position:${esc(p.position || "center 25%")};" loading="${idx === 0 ? "eager" : "lazy"}">
+          </div>
+        `
+      ).join("");
+    } else {
+      track.querySelectorAll(".hero-slider__slide").forEach((slide, idx) => {
+        slide.classList.toggle("is-active", idx === heroSlideIdx);
+        const img = slide.querySelector("img");
+        if (img && HERO_PHOTOS[idx]) img.alt = tPick(HERO_PHOTOS[idx], "alt", lang);
+      });
+    }
+
+    if (capEl && HERO_PHOTOS[heroSlideIdx]) {
+      capEl.textContent = tPick(HERO_PHOTOS[heroSlideIdx], "caption", lang);
+    }
+
+    if (dotsEl) {
+      dotsEl.innerHTML = HERO_PHOTOS.map(
+        (_, idx) =>
+          `<button class="hero-slider__dot${idx === heroSlideIdx ? " is-active" : ""}" type="button" data-hero-dot="${idx}" aria-label="Photo ${idx + 1}"></button>`
+      ).join("");
+      dotsEl.querySelectorAll("[data-hero-dot]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          heroSlideIdx = parseInt(btn.dataset.heroDot, 10);
+          renderHeroPhotoSlider();
+        });
+      });
+    }
+
+    if (!heroSlideWired) {
+      heroSlideWired = true;
+      const prevBtn = document.getElementById("hero-slider-prev");
+      const nextBtn = document.getElementById("hero-slider-next");
+      const step = (delta) => {
+        heroSlideIdx = (heroSlideIdx + delta + HERO_PHOTOS.length) % HERO_PHOTOS.length;
+        renderHeroPhotoSlider();
+      };
+      if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
+      if (nextBtn) nextBtn.addEventListener("click", () => step(1));
+
+      const startTimer = () => {
+        if (heroSlideTimer) clearInterval(heroSlideTimer);
+        heroSlideTimer = setInterval(() => step(1), 4200);
+      };
+      const stopTimer = () => {
+        if (heroSlideTimer) {
+          clearInterval(heroSlideTimer);
+          heroSlideTimer = null;
+        }
+      };
+      slider.addEventListener("mouseenter", stopTimer);
+      slider.addEventListener("mouseleave", startTimer);
+      slider.addEventListener("focusin", stopTimer);
+      slider.addEventListener("focusout", startTimer);
+      startTimer();
+    }
+  }
+
   // ---- Mobile menu ----
   function initMobileMenu() {
     const btn = document.querySelector("[data-menu-toggle]");
@@ -68,14 +200,14 @@
     activeNewsModalIdx = idx;
     activeNewsModalList = items;
     const lang = currentLang();
-    const title = lang === "zh" ? item.titleZh : item.titleEn;
-    const summary = lang === "zh" ? item.summaryZh : item.summaryEn;
+    const title = tPick(item, "title", lang);
+    const summary = tPick(item, "summary", lang);
     const img = item.image || "assets/images/polyu-campus.jpg";
-    const tag = lang === "zh" ? "实验室动态" : "Lab News";
+    const tag = tUi(lang, "Lab News", "实验室动态", "實驗室動態");
     const isExt = item.link && item.link.startsWith("http");
-    const linkLabel = lang === "zh"
-      ? (isExt ? "访问相关链接 ↗" : "前往相关页面 →")
-      : (isExt ? "Open External Link ↗" : "View Related Page →");
+    const linkLabel = isExt
+      ? tUi(lang, "Open External Link ↗", "访问相关链接 ↗", "開啟外部連結 ↗")
+      : tUi(lang, "View Related Page →", "前往相关页面 →", "前往相關頁面 →");
     const actionHtml = item.link
       ? `<div style="margin-top:1.1rem;"><a class="btn btn--primary btn--sm" href="${esc(item.link)}"${isExt ? ' target="_blank" rel="noopener"' : ""}>${linkLabel}</a></div>`
       : "";
@@ -126,10 +258,10 @@
 
     slidesEl.innerHTML = items
       .map((item, idx) => {
-        const title = lang === "zh" ? item.titleZh : item.titleEn;
+        const title = tPick(item, "title", lang);
         const img = item.image || "assets/images/polyu-campus.jpg";
-        const tag = lang === "zh" ? "实验室动态" : "Lab News";
-        const btnLabel = lang === "zh" ? "查看详情" : "Read Details";
+        const tag = tUi(lang, "Lab News", "实验室动态", "實驗室動態");
+        const btnLabel = tUi(lang, "Read Details", "查看详情", "查看詳情");
         return `
           <article class="slide-item${idx === carouselIdx ? " is-active" : ""}">
             <div class="slide-media" data-open-news="${idx}" role="button" tabindex="0" aria-label="${esc(title)}">
@@ -235,9 +367,9 @@
       const items = limit > 0 ? window.LLB_NEWS.slice(0, limit) : window.LLB_NEWS;
       el.innerHTML = items
         .map((item, idx) => {
-          const title = lang === "zh" ? item.titleZh : item.titleEn;
-          const summary = lang === "zh" ? item.summaryZh : item.summaryEn;
-          const moreLabel = lang === "zh" ? "查看详情 →" : "Read more →";
+          const title = tPick(item, "title", lang);
+          const summary = tPick(item, "summary", lang);
+          const moreLabel = tUi(lang, "Read more →", "查看详情 →", "查看詳情 →");
           const isExt = item.link && item.link.startsWith("http");
           const linkHtml = item.link
             ? `<p style="margin:.45rem 0 0"><a class="pub-doi" href="${esc(item.link)}"${isExt ? ' target="_blank" rel="noopener"' : ""} data-stop-news-modal>${moreLabel}</a></p>`
@@ -285,13 +417,13 @@
 
   function renderProfileSpotlight(containerEl, person, lang, extraClass) {
     if (!containerEl || !person) return;
-    const bios = Array.isArray(lang === "zh" ? person.bioZh : person.bioEn)
-      ? (lang === "zh" ? person.bioZh : person.bioEn)
-      : [lang === "zh" ? person.bioZh : person.bioEn].filter(Boolean);
-    const role = lang === "zh" ? person.roleZh : person.roleEn;
-    const displayName =
-      person.displayName || (lang === "zh" && person.nameZh ? person.nameZh : person.name || person.nameEn);
-    const hint = lang === "zh" ? "悬停/点击看童年照" : "Hover for childhood photo";
+    const rawBio = lang === "zh-hant"
+      ? (person.bioZhHant || person.bioZh || person.bioEn)
+      : (lang === "zh" ? person.bioZh : person.bioEn);
+    const bios = Array.isArray(rawBio) ? rawBio : [rawBio].filter(Boolean);
+    const role = tPick(person, "role", lang);
+    const displayName = pickPersonName(person, lang);
+    const hint = tUi(lang, "Hover for childhood photo", "悬停/点击看童年照", "懸停/點擊看童年照");
 
     const mediaHtml = person.photo
       ? `<div class="pi-card__photo member-card__media" style="border-bottom:0;${person.photoAlt ? "cursor:pointer;" : ""}"${person.photoAlt ? " data-flip-photo" : ""}>
@@ -302,16 +434,16 @@
 
     const links = [];
     if (person.email) {
-      links.push(`<a class="btn btn--primary btn--sm" href="mailto:${esc(person.email)}">${lang === "zh" ? "联系邮箱" : "Email"}: ${esc(person.email)}</a>`);
+      links.push(`<a class="btn btn--primary btn--sm" href="mailto:${esc(person.email)}">${tUi(lang, "Email", "联系邮箱", "聯絡電郵")}: ${esc(person.email)}</a>`);
     }
     if (person.website) {
-      links.push(`<a class="btn btn--outline btn--sm" href="${esc(person.website)}" target="_blank" rel="noopener">${lang === "zh" ? "个人主页 ↗" : "Website ↗"}</a>`);
+      links.push(`<a class="btn btn--outline btn--sm" href="${esc(person.website)}" target="_blank" rel="noopener">${tUi(lang, "Website ↗", "个人主页 ↗", "個人主頁 ↗")}</a>`);
     }
     if (person.googleScholar) {
       links.push(`<a class="btn btn--outline btn--sm" href="${esc(person.googleScholar)}" target="_blank" rel="noopener">Google Scholar ↗</a>`);
     }
     if (person.isDirector) {
-      links.push(`<a class="btn btn--outline btn--sm" href="publications.html">${lang === "zh" ? "查看实验室发表论文" : "View Publications"}</a>`);
+      links.push(`<a class="btn btn--outline btn--sm" href="publications.html">${tUi(lang, "View Publications", "查看实验室发表论文", "查看實驗室發表論文")}</a>`);
     }
 
     containerEl.innerHTML = `
@@ -330,7 +462,7 @@
   function renderMemberLinksHtml(m, lang) {
     const linkItems = [];
     if (m.email) linkItems.push(`<a href="mailto:${esc(m.email)}">Email</a>`);
-    if (m.website) linkItems.push(`<a href="${esc(m.website)}" target="_blank" rel="noopener">${lang === "zh" ? "个人主页" : "Website"}</a>`);
+    if (m.website) linkItems.push(`<a href="${esc(m.website)}" target="_blank" rel="noopener">${tUi(lang, "Website", "个人主页", "個人主頁")}</a>`);
     if (m.googleScholar) linkItems.push(`<a href="${esc(m.googleScholar)}" target="_blank" rel="noopener">Scholar</a>`);
     if (m.orcid) linkItems.push(`<a href="${esc(m.orcid)}" target="_blank" rel="noopener">ORCID</a>`);
     if (m.researchgate) linkItems.push(`<a href="${esc(m.researchgate)}" target="_blank" rel="noopener">ResearchGate</a>`);
@@ -349,12 +481,12 @@
 
     activeModalMemberIdx = idx;
     const lang = currentLang();
-    const displayName = lang === "zh" && m.nameZh ? m.nameZh : m.name;
-    const role = lang === "zh" ? m.roleZh : m.roleEn;
-    const bio = lang === "zh" ? m.bioZh : m.bioEn;
-    const hint = lang === "zh" ? "悬停/点击看童年照" : "Hover for childhood photo";
+    const displayName = pickPersonName(m, lang);
+    const role = tPick(m, "role", lang);
+    const bio = tPick(m, "bio", lang);
+    const hint = tUi(lang, "Hover for childhood photo", "悬停/点击看童年照", "懸停/點擊看童年照");
 
-    const rawInterests = lang === "zh" ? m.interestsZh || m.interestsEn : m.interestsEn;
+    const rawInterests = tPick(m, "interests", lang);
     const tagsHtml = rawInterests
       ? `<div class="member-card__tags">${rawInterests
           .split(/[,，;；]/)
@@ -397,9 +529,9 @@
     if (!gridEl) return;
     gridEl.innerHTML = entries
       .map(({ member: m, idx }) => {
-        const displayName = lang === "zh" && m.nameZh ? m.nameZh : m.name;
-        const role = lang === "zh" ? m.roleZh : m.roleEn;
-        const cta = lang === "zh" ? "点击查看简介 →" : "View bio →";
+        const displayName = pickPersonName(m, lang);
+        const role = tPick(m, "role", lang);
+        const cta = tUi(lang, "View bio →", "点击查看简介 →", "點擊查看簡介 →");
         const altHtml = m.photoAlt
           ? `<img class="img-alt" src="${esc(m.photoAlt)}" alt="${esc(m.name)} (childhood photo)" loading="lazy">`
           : "";
@@ -481,10 +613,10 @@
     if (alumniFeatEl && alumniFeatured) {
       alumniFeatEl.innerHTML = alumniFeatured
         .map((a) => {
-          const displayName = lang === "zh" && a.nameZh ? a.nameZh : a.name;
-          const pos = lang === "zh" ? a.posZh : a.posEn;
+          const displayName = pickPersonName(a, lang);
+          const pos = tPick(a, "pos", lang);
           const linkBtn = a.url
-            ? `<a class="btn btn--outline btn--sm" href="${esc(a.url)}" target="_blank" rel="noopener">${lang === "zh" ? "个人主页" : "Faculty Page"}</a>`
+            ? `<a class="btn btn--outline btn--sm" href="${esc(a.url)}" target="_blank" rel="noopener">${tUi(lang, "Faculty Page", "个人主页", "個人主頁")}</a>`
             : "";
           return `
             <div class="alumni-item">
@@ -573,15 +705,15 @@
     if (activeEl) {
       activeEl.innerHTML = active
         .map((s) => {
-          const title = lang === "zh" ? s.titleZh : s.titleEn;
-          const status = lang === "zh" ? s.statusZh : s.statusEn;
-          const summary = lang === "zh" ? s.summaryZh : s.summaryEn;
-          const elig = lang === "zh" ? s.eligibilityZh : s.eligibilityEn;
-          const format = lang === "zh" ? s.formatZh : s.formatEn;
-          const reward = lang === "zh" ? s.rewardZh : s.rewardEn;
+          const title = tPick(s, "title", lang);
+          const status = tPick(s, "status", lang);
+          const summary = tPick(s, "summary", lang);
+          const elig = tPick(s, "eligibility", lang);
+          const format = tPick(s, "format", lang);
+          const reward = tPick(s, "reward", lang);
           const btns = (s.actions || [])
             .map((a) => {
-              const lbl = lang === "zh" ? a.labelZh : a.labelEn;
+              const lbl = tPick(a, "label", lang);
               const cls = a.primary ? "btn btn--primary btn--sm" : "btn btn--outline btn--sm";
               const ext = a.url && a.url.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
               return `<a class="${cls}" href="${esc(a.url)}"${ext}>${esc(lbl)}</a>`;
@@ -599,15 +731,15 @@
                 <p class="card__body">${esc(summary)}</p>
                 <div class="study-facts">
                   <div>
-                    <div class="study-fact__label">${lang === "zh" ? "招募对象" : "Eligibility"}</div>
+                    <div class="study-fact__label">${tUi(lang, "Eligibility", "招募对象", "招募對象")}</div>
                     <p class="study-fact__val">${esc(elig)}</p>
                   </div>
                   <div>
-                    <div class="study-fact__label">${lang === "zh" ? "形式与地点" : "Format & Location"}</div>
+                    <div class="study-fact__label">${tUi(lang, "Format & Location", "形式与地点", "形式與地點")}</div>
                     <p class="study-fact__val">${esc(format)}</p>
                   </div>
                   <div>
-                    <div class="study-fact__label">${lang === "zh" ? "酬谢与反馈" : "Honorarium & Feedback"}</div>
+                    <div class="study-fact__label">${tUi(lang, "Honorarium & Feedback", "酬谢与反馈", "酬謝與回饋")}</div>
                     <p class="study-fact__val">${esc(reward)}</p>
                   </div>
                 </div>
@@ -624,9 +756,9 @@
     if (archivedEl) {
       archivedEl.innerHTML = archived
         .map((s) => {
-          const tag = lang === "zh" ? s.tagZh : s.tagEn;
-          const title = lang === "zh" ? s.titleZh : s.titleEn;
-          const summary = lang === "zh" ? s.summaryZh : s.summaryEn;
+          const tag = tPick(s, "tag", lang);
+          const title = tPick(s, "title", lang);
+          const summary = tPick(s, "summary", lang);
           const emailHtml = s.contactEmail
             ? `<div class="card__footer"><a class="pub-doi" href="mailto:${esc(s.contactEmail)}">${esc(s.contactEmail)}</a></div>`
             : "";
@@ -649,15 +781,12 @@
     if (partEl) {
       partEl.innerHTML = active
         .map((s) => {
-          const tag = lang === "zh" ? s.shortTagZh : s.shortTagEn;
-          const title = lang === "zh" ? s.shortTitleZh || s.titleZh : s.shortTitleEn || s.titleEn;
-          const summary =
-            lang === "zh"
-              ? s.participateSummaryZh || s.summaryZh
-              : s.participateSummaryEn || s.summaryEn;
+          const tag = tPick(s, "shortTag", lang);
+          const title = tPick(s, "shortTitle", lang) || tPick(s, "title", lang);
+          const summary = tPick(s, "participateSummary", lang) || tPick(s, "summary", lang);
           const btns = (s.actions || [])
             .map((a) => {
-              const lbl = lang === "zh" ? a.labelZh : a.labelEn;
+              const lbl = tPick(a, "label", lang);
               const cls = a.primary ? "btn btn--primary btn--sm" : "btn btn--outline btn--sm";
               const ext = a.url && a.url.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
               return `<a class="${cls}" href="${esc(a.url)}"${ext}>${esc(lbl)}</a>`;
@@ -683,9 +812,9 @@
   let searchQuery = "";
 
   const THEME_LABELS = {
-    mandarin: { en: "Mandarin Acquisition & DLD", zh: "汉语习得与发展性语言障碍" },
-    bilingualism: { en: "Bilingualism", zh: "双语发展与评估" },
-    lexical: { en: "Lexical-Semantic Development", zh: "词汇语义发展" }
+    mandarin: { en: "Mandarin Acquisition & DLD", zh: "汉语习得与发展性语言障碍", "zh-hant": "漢語習得與發展性語言障礙" },
+    bilingualism: { en: "Bilingualism", zh: "双语发展与评估", "zh-hant": "雙語發展與評估" },
+    lexical: { en: "Lexical-Semantic Development", zh: "词汇语义发展", "zh-hant": "詞彙語義發展" }
   };
 
   function renderPublications() {
@@ -705,14 +834,16 @@
     }).sort((a, b) => b.year - a.year);
 
     if (countEl) {
-      countEl.textContent =
-        lang === "zh"
-          ? `共显示 ${filtered.length} 篇文献（* 表示实验室学生作者）`
-          : `Showing ${filtered.length} publications (* denotes student co-author)`;
+      countEl.textContent = tUi(
+        lang,
+        `Showing ${filtered.length} publications (* denotes student co-author)`,
+        `共显示 ${filtered.length} 篇文献（* 表示实验室学生作者）`,
+        `共顯示 ${filtered.length} 篇文獻（* 表示實驗室學生作者）`
+      );
     }
 
     if (!filtered.length) {
-      listEl.innerHTML = `<p class="card__body">${lang === "zh" ? "未找到匹配的文献。" : "No publications match your current filter."}</p>`;
+      listEl.innerHTML = `<p class="card__body">${tUi(lang, "No publications match your current filter.", "未找到匹配的文献。", "未找到匹配的文獻。")}</p>`;
       return;
     }
 
@@ -798,9 +929,12 @@
           const fallbackEmail = cfg.labGroupEmail || "dr-li.sheng@polyu.edu.hk";
           showStatus(
             false,
-            lang === "zh"
-              ? `表单后台接口尚未配置：请在 data/studies.js 的 LLB_FORMS 中填入 Formspree 或 Google Apps Script 地址（当前可直接发送邮件至 ${fallbackEmail}）。`
-              : `Form endpoint not configured yet: paste your Formspree or Google Apps Script URL in data/studies.js (or email ${fallbackEmail} directly).`
+            tUi(
+              lang,
+              `Form endpoint not configured yet: paste your Formspree or Google Apps Script URL in data/studies.js (or email ${fallbackEmail} directly).`,
+              `表单后台接口尚未配置：请在 data/studies.js 的 LLB_FORMS 中填入 Formspree 或 Google Apps Script 地址（当前可直接发送邮件至 ${fallbackEmail}）。`,
+              `表單後台介面尚未設定：請在 data/studies.js 的 LLB_FORMS 中填入 Formspree 或 Google Apps Script 網址（目前可直接發送電郵至 ${fallbackEmail}）。`
+            )
           );
           return;
         }
@@ -808,7 +942,7 @@
         const originalBtnText = submitBtn ? submitBtn.textContent : "";
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = lang === "zh" ? "正在提交..." : "Submitting...";
+          submitBtn.textContent = tUi(lang, "Submitting...", "正在提交...", "正在提交...");
         }
 
         try {
@@ -831,9 +965,12 @@
             form.reset();
             showStatus(
               true,
-              lang === "zh"
-                ? "提交成功！感谢您的填写，我们已收到您的信息并将尽快联系您。"
-                : "Thank you! Your information has been submitted and recorded."
+              tUi(
+                lang,
+                "Thank you! Your information has been submitted and recorded.",
+                "提交成功！感谢您的填写，我们已收到您的信息并将尽快联系您。",
+                "提交成功！感謝您的填寫，我們已收到您的資料並將盡快聯絡您。"
+              )
             );
           } else {
             // Formspree / standard JSON endpoint
@@ -846,9 +983,12 @@
               form.reset();
               showStatus(
                 true,
-                lang === "zh"
-                  ? "提交成功！感谢您的填写，我们已收到您的信息并将尽快联系您。"
-                  : "Thank you! Your information has been submitted and recorded."
+                tUi(
+                  lang,
+                  "Thank you! Your information has been submitted and recorded.",
+                  "提交成功！感谢您的填写，我们已收到您的信息并将尽快联系您。",
+                  "提交成功！感謝您的填寫，我們已收到您的資料並將盡快聯絡您。"
+                )
               );
             } else {
               throw new Error("HTTP " + resp.status);
@@ -858,9 +998,12 @@
           const fallbackEmail = cfg.labGroupEmail || "dr-li.sheng@polyu.edu.hk";
           showStatus(
             false,
-            lang === "zh"
-              ? `提交遇到网络问题，请稍后重试或直接发送邮件至 ${fallbackEmail}。`
-              : `Submission failed due to a network error. Please try again or email ${fallbackEmail}.`
+            tUi(
+              lang,
+              `Submission failed due to a network error. Please try again or email ${fallbackEmail}.`,
+              `提交遇到网络问题，请稍后重试或直接发送邮件至 ${fallbackEmail}。`,
+              `提交遇到網絡問題，請稍後重試或直接發送電郵至 ${fallbackEmail}。`
+            )
           );
         } finally {
           if (submitBtn) {
@@ -873,6 +1016,7 @@
   }
 
   function renderAllDynamic() {
+    renderHeroPhotoSlider();
     renderHeroCarousel();
     renderNews();
     renderPeople();
