@@ -176,7 +176,7 @@ window.LLB_PEOPLE = {
       "bioZhHant": "香港理工大學語言科學與技術學系博士生，倫敦大學學院（UCL）語言科學碩士。研究結合腦成像與神經調控技術，探索兒童大腦發育過程中句法加工的閉環神經機制，以及跨發育障礙的共享神經環路特徵。"
     },
     {
-      "name": "Yunqi (Lizzie)",
+      "name": "Yunqi HE",
       "nameZh": "何云祺",
       "nameZhHant": "何雲祺",
       "roleEn": "Ph.D. Student",
